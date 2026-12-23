@@ -1,90 +1,189 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101321">
 <title>DualMind AI</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
   background:#101321;
   color:#fff;
 }
+
 header{
-  padding:20px;
+  padding:18px 22px;
   border-bottom:1px solid #292e42;
   display:flex;
   justify-content:space-between;
   align-items:center;
 }
-.logo{font-size:23px;font-weight:bold;color:#a5b4fc}
-main{max-width:850px;margin:35px auto;padding:20px}
-h1{text-align:center;font-size:34px}
-.subtitle{text-align:center;color:#9ca3af}
+
+.logo{
+  font-size:23px;
+  font-weight:bold;
+  color:#a5b4fc;
+}
+
+main{
+  max-width:850px;
+  margin:35px auto;
+  padding:20px;
+}
+
+h1{
+  text-align:center;
+  font-size:34px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#9ca3af;
+}
+
 .modes{
   display:grid;
   grid-template-columns:repeat(2,1fr);
-  gap:12px;margin:30px 0;
+  gap:12px;
+  margin:30px 0;
 }
+
 .mode{
   padding:20px;
   background:#1c2235;
   border:1px solid #343b55;
   border-radius:12px;
-  color:white;cursor:pointer;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+  transition:.2s;
 }
+
 .mode.active{
   border:2px solid #818cf8;
   background:#292e49;
 }
-.mode p{color:#9ca3af;font-size:13px}
+
+.mode p{
+  color:#9ca3af;
+  font-size:13px;
+  margin-bottom:0;
+}
+
 .chat{
   background:#1c2235;
   border:1px solid #343b55;
-  padding:15px;border-radius:14px;
+  padding:15px;
+  border-radius:14px;
 }
+
 textarea{
-  width:100%;height:110px;
-  background:transparent;color:white;
-  border:0;outline:none;resize:vertical;
+  width:100%;
+  min-height:110px;
+  background:transparent;
+  color:white;
+  border:0;
+  outline:none;
+  resize:vertical;
   font-size:16px;
+  font-family:inherit;
 }
+
+textarea::placeholder{
+  color:#8992a8;
+}
+
+.actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.hint{
+  color:#8992a8;
+  font-size:11px;
+}
+
 button.send{
-  background:#6366f1;color:white;
-  border:0;padding:12px 25px;
-  border-radius:9px;cursor:pointer;
+  background:#6366f1;
+  color:white;
+  border:0;
+  padding:12px 25px;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:15px;
 }
-button:disabled{opacity:.5;cursor:not-allowed}
-.actions{text-align:right}
+
+button.send:hover{
+  background:#4f46e5;
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
 #status{
-  color:#a5b4fc;margin-top:20px;
-  text-align:center;white-space:pre-wrap;
+  color:#a5b4fc;
+  margin-top:20px;
+  text-align:center;
+  white-space:pre-wrap;
 }
-.results{margin-top:20px}
+
+.results{
+  margin-top:20px;
+}
+
 .answer{
   background:#1c2235;
   border:1px solid #343b55;
-  padding:18px;border-radius:12px;
+  padding:18px;
+  border-radius:12px;
   margin-bottom:14px;
 }
-.answer h3{color:#a5b4fc;margin-top:0}
+
+.answer h3{
+  color:#a5b4fc;
+  margin-top:0;
+}
+
 .answer p{
   white-space:pre-wrap;
-  line-height:1.6;
+  line-height:1.7;
   overflow-wrap:anywhere;
 }
-.error{color:#fca5a5}
-footer{
-  text-align:center;color:#687087;
-  padding:30px;font-size:12px;
+
+.error{
+  color:#fca5a5;
 }
+
+.loading{
+  display:inline-block;
+  animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+  50%{opacity:.4}
+}
+
+footer{
+  text-align:center;
+  color:#687087;
+  padding:30px;
+  font-size:12px;
+}
+
 @media(max-width:500px){
-  main{margin:20px auto}
+  main{margin:15px auto;padding:15px}
   h1{font-size:27px}
-  .mode{padding:14px}
+  .mode{padding:15px 10px}
+  header{padding:15px}
 }
 </style>
 </head>
@@ -93,14 +192,21 @@ footer{
 
 <header>
   <div class="logo">✦ DualMind AI</div>
-  <div>⚙ Settings</div>
+  <div style="color:#9ca3af;font-size:13px">
+    Personal AI Workspace
+  </div>
 </header>
 
 <main>
+
   <h1>One Platform. Two AI Brains.</h1>
-  <p class="subtitle">Your Personal AI Workspace</p>
+
+  <p class="subtitle">
+    Your Personal AI Workspace
+  </p>
 
   <div class="modes">
+
     <button class="mode active" data-mode="Gemini">
       ✨ Gemini
       <p>Google AI</p>
@@ -120,21 +226,40 @@ footer{
       ✦ Combined
       <p>Unified final answer</p>
     </button>
+
   </div>
 
   <div class="chat">
-    <textarea id="question"
-      placeholder="Ask anything..."></textarea>
+
+    <textarea
+      id="question"
+      placeholder="Ask anything..."
+    ></textarea>
+
     <div class="actions">
-      <button class="send" id="sendBtn"
-        onclick="sendMessage()">
+
+      <span class="hint">
+        Ctrl + Enter to send
+      </span>
+
+      <button
+        class="send"
+        id="sendBtn"
+        onclick="sendMessage()"
+      >
         Send ↑
       </button>
+
     </div>
+
   </div>
 
-  <div id="status">Selected AI: Gemini</div>
+  <div id="status">
+    Selected AI: Gemini
+  </div>
+
   <div id="results" class="results"></div>
+
 </main>
 
 <footer>
@@ -148,183 +273,357 @@ const API_URL =
 
 let selectedMode = "Gemini";
 
+const questionInput =
+document.getElementById("question");
+
+const statusBox =
+document.getElementById("status");
+
+const results =
+document.getElementById("results");
+
+const sendBtn =
+document.getElementById("sendBtn");
+
+
+// SELECT AI MODE
+
 document.querySelectorAll(".mode").forEach(btn=>{
+
   btn.addEventListener("click",()=>{
+
     document.querySelectorAll(".mode")
       .forEach(b=>b.classList.remove("active"));
 
     btn.classList.add("active");
+
     selectedMode = btn.dataset.mode;
 
-    document.getElementById("status").textContent =
+    statusBox.textContent =
       "Selected AI: " + selectedMode;
+
   });
+
 });
 
-async function callAI(message, provider){
 
-  const response = await fetch(API_URL,{
-    method:"POST",
-    headers:{
-      "Content-Type":"application/json"
-    },
-    body:JSON.stringify({
-      message:message,
-      provider:provider
-    })
-  });
+// API CONNECTION
 
-  const data = await response.json();
+async function callAI(message,provider){
 
-  if(!response.ok || !data.success){
-    throw new Error(
-      data.details || data.error || "API request failed"
-    );
+  const controller = new AbortController();
+
+  const timeout = setTimeout(
+    ()=>controller.abort(),
+    120000
+  );
+
+  try{
+
+    const response = await fetch(API_URL,{
+
+      method:"POST",
+
+      headers:{
+        "Content-Type":"application/json"
+      },
+
+      body:JSON.stringify({
+
+        message:message,
+        provider:provider
+
+      }),
+
+      signal:controller.signal
+
+    });
+
+    const data = await response.json();
+
+    if(!response.ok || !data.success){
+
+      throw new Error(
+        data.details ||
+        data.error ||
+        "API request failed"
+      );
+
+    }
+
+    if(!data.reply){
+
+      throw new Error("Empty AI response");
+
+    }
+
+    return data.reply;
+
+  }catch(error){
+
+    if(error.name==="AbortError"){
+
+      throw new Error("Request timed out. Please try again.");
+
+    }
+
+    throw error;
+
+  }finally{
+
+    clearTimeout(timeout);
+
   }
 
-  return data.reply;
 }
 
-function showAnswer(title, content, isError=false){
+
+// DISPLAY ANSWER
+
+function showAnswer(title,content,isError=false){
 
   const card = document.createElement("div");
+
   card.className = "answer";
 
   const heading = document.createElement("h3");
+
   heading.textContent = title;
 
   const paragraph = document.createElement("p");
+
   paragraph.textContent = content;
 
   if(isError){
+
     paragraph.className = "error";
+
   }
 
   card.appendChild(heading);
+
   card.appendChild(paragraph);
 
-  document.getElementById("results").appendChild(card);
+  results.appendChild(card);
+
 }
+
+
+// GET PROVIDER RESULTS
+
+async function getProviderResults(q){
+
+  const responses = await Promise.allSettled([
+
+    callAI(q,"gemini"),
+
+    callAI(q,"openai")
+
+  ]);
+
+  return responses;
+
+}
+
+
+// MAIN SEND FUNCTION
 
 async function sendMessage(){
 
-  const q = document.getElementById("question")
-    .value.trim();
-
-  const status = document.getElementById("status");
-  const results = document.getElementById("results");
-  const sendBtn = document.getElementById("sendBtn");
+  const q = questionInput.value.trim();
 
   if(!q){
+
     alert("Please enter your question.");
+
     return;
+
   }
 
   sendBtn.disabled = true;
+
+  sendBtn.innerHTML =
+    '<span class="loading">Thinking...</span>';
+
   results.replaceChildren();
-  status.textContent = "Connecting to AI...";
+
+  statusBox.textContent =
+    "Connecting to AI...";
 
   try{
 
     // GEMINI ONLY
-    if(selectedMode === "Gemini"){
 
-      status.textContent = "Gemini is thinking...";
+    if(selectedMode==="Gemini"){
 
-      const answer = await callAI(q,"gemini");
+      statusBox.textContent =
+        "✨ Gemini is thinking...";
+
+      const answer =
+        await callAI(q,"gemini");
 
       showAnswer("✨ Gemini",answer);
+
     }
 
-    // OPENAI ONLY
-    else if(selectedMode === "ChatGPT"){
 
-      status.textContent = "ChatGPT is thinking...";
+    // CHATGPT ONLY
 
-      const answer = await callAI(q,"openai");
+    else if(selectedMode==="ChatGPT"){
+
+      statusBox.textContent =
+        "◉ ChatGPT is thinking...";
+
+      const answer =
+        await callAI(q,"openai");
 
       showAnswer("◉ ChatGPT",answer);
+
     }
+
 
     // BOTH AI
-    else if(selectedMode === "Both"){
 
-      status.textContent =
-        "Both AI are thinking...";
+    else if(selectedMode==="Both"){
 
-      const responses = await Promise.allSettled([
-        callAI(q,"gemini"),
-        callAI(q,"openai")
-      ]);
+      statusBox.textContent =
+        "⇄ Both AI are thinking...";
 
-      if(responses[0].status === "fulfilled"){
-        showAnswer("✨ Gemini",
-          responses[0].value);
+      const responses =
+        await getProviderResults(q);
+
+      if(responses[0].status==="fulfilled"){
+
+        showAnswer(
+          "✨ Gemini",
+          responses[0].value
+        );
+
       }else{
-        showAnswer("✨ Gemini Error",
-          responses[0].reason.message,true);
+
+        showAnswer(
+          "✨ Gemini Error",
+          responses[0].reason.message,
+          true
+        );
+
       }
 
-      if(responses[1].status === "fulfilled"){
-        showAnswer("◉ ChatGPT",
-          responses[1].value);
+      if(responses[1].status==="fulfilled"){
+
+        showAnswer(
+          "◉ ChatGPT",
+          responses[1].value
+        );
+
       }else{
-        showAnswer("◉ ChatGPT Error",
-          responses[1].reason.message,true);
+
+        showAnswer(
+          "◉ ChatGPT Error",
+          responses[1].reason.message,
+          true
+        );
+
       }
 
-      if(responses.every(r=>r.status==="rejected")){
-        throw new Error("Both AI providers failed.");
+      if(responses.every(
+        r=>r.status==="rejected"
+      )){
+
+        throw new Error(
+          "Both AI providers failed."
+        );
+
       }
+
     }
 
+
     // COMBINED AI
-    else if(selectedMode === "Combined"){
 
-      status.textContent =
-        "Gemini and ChatGPT are thinking...";
+    else if(selectedMode==="Combined"){
 
-      const responses = await Promise.all([
-        callAI(q,"gemini"),
-        callAI(q,"openai")
-      ]);
+      statusBox.textContent =
+        "✦ Both AI are analyzing your question...";
 
-      status.textContent =
-        "Combining both AI answers...";
+      const responses =
+        await getProviderResults(q);
+
+      if(responses.every(
+        r=>r.status==="rejected"
+      )){
+
+        throw new Error(
+          "Both AI providers failed."
+        );
+
+      }
+
+      const geminiAnswer =
+        responses[0].status==="fulfilled"
+        ? responses[0].value
+        : "Gemini unavailable: "+
+          responses[0].reason.message;
+
+      const openaiAnswer =
+        responses[1].status==="fulfilled"
+        ? responses[1].value
+        : "OpenAI unavailable: "+
+          responses[1].reason.message;
+
+      statusBox.textContent =
+        "✦ Creating unified answer...";
 
       const combinedPrompt = `
+
 You are DualMind AI.
 
 Original user question:
+
 ${q}
 
 Gemini answer:
-${responses[0]}
+
+${geminiAnswer}
 
 OpenAI answer:
-${responses[1]}
 
-Please analyze both answers, correct any contradictions,
-combine their useful information, and provide one
-clear, accurate, well-organized final answer.
-Do not invent facts.
+${openaiAnswer}
+
+Your task:
+
+1. Analyze both AI answers.
+2. Identify accurate and useful information.
+3. Correct contradictions where possible.
+4. Combine the strongest information.
+5. Do not invent facts.
+6. If uncertainty exists, explain it clearly.
+7. Provide one clear, accurate and well-organized final answer.
+
+Respond in the same language as the user's original question.
+
 `;
 
-      const finalAnswer = await callAI(
-        combinedPrompt,"openai"
+      const finalAnswer =
+        await callAI(
+          combinedPrompt,
+          "openai"
+        );
+
+      showAnswer(
+        "✦ DualMind Combined Answer",
+        finalAnswer
       );
 
-      showAnswer("✦ DualMind Combined Answer",
-        finalAnswer);
     }
 
-    status.textContent =
+    statusBox.textContent =
       "✓ Response received successfully";
 
   }catch(error){
 
-    status.textContent =
-      "Connection Error";
+    statusBox.textContent =
+      "⚠ Connection Error";
 
     showAnswer(
       "⚠ Error",
@@ -336,18 +635,31 @@ Do not invent facts.
 
     sendBtn.disabled = false;
 
+    sendBtn.textContent = "Send ↑";
+
   }
+
 }
 
-document.getElementById("question")
-  .addEventListener("keydown",function(e){
+
+// KEYBOARD SHORTCUT
+
+questionInput.addEventListener(
+  "keydown",
+  function(e){
+
     if(e.key==="Enter" && e.ctrlKey){
+
+      e.preventDefault();
+
       sendMessage();
+
     }
-  });
+
+  }
+);
 
 </script>
+
 </body>
 </html>
-```
-
