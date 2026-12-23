@@ -72,6 +72,11 @@ background:transparent;border:0;outline:0;color:white;padding:11px}
 padding:12px 18px;font-weight:700}
 .send-btn:disabled{opacity:.5;cursor:not-allowed}
 .composer-note{text-align:center;color:var(--muted);font-size:11px;margin-top:9px}
+.remember-row{max-width:900px;margin:0 auto 9px;display:flex;align-items:center;
+gap:10px;flex-wrap:wrap;font-size:12px}
+.remember-label{display:flex;align-items:center;gap:7px;color:#c9d6f5;cursor:pointer}
+.remember-label input{accent-color:var(--purple);width:15px;height:15px}
+.remember-help{color:var(--muted);font-size:11px}
 .panel{max-width:900px;margin:auto}
 .panel h2{margin-top:0}
 .card{background:var(--panel);border:1px solid var(--line);
@@ -252,6 +257,13 @@ border-radius:10px;z-index:20;font-size:13px;max-width:90%}
     <button class="mode-btn" data-mode="openai">ChatGPT</button>
     <button class="mode-btn" data-mode="compare">Compare</button>
     <button class="mode-btn" data-mode="combined">Combined</button>
+   </div>
+   <div class="remember-row">
+    <label class="remember-label">
+     <input type="checkbox" id="rememberMessage">
+     <span>✧ Remember this message</span>
+    </label>
+    <span class="remember-help">Save this message to Personal Long-term Memory</span>
    </div>
    <div class="composer">
     <textarea id="messageInput" rows="1"
@@ -562,7 +574,10 @@ async function sendMessage() {
  const turn = addTurn(message, [{label:"DUALMIND AI",text:"Thinking..."}]);
 
  try {
-  const body = {message, provider:currentMode};
+  const rememberThisMessage = $("rememberMessage").checked;
+  const body = {message, provider:currentMode, remember:rememberThisMessage};
+  // One-click memory saving is opt-in and defaults to off.
+  $("rememberMessage").checked = false;
   if (currentConversation) body.conversation_id = currentConversation;
 
   const data = await api("/", {
