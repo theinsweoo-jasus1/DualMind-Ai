@@ -7,35 +7,44 @@
 <meta name="theme-color" content="#101522">
 <title>DualMind AI v4.3</title>
 <style>
-:root{
- --bg:#0b1020;--panel:#121a2b;--panel2:#182238;
- --line:#293650;--text:#edf2ff;--muted:#91a0bb;
- --blue:#648cff;--purple:#9b7bff;--green:#39c99a;--red:#ff6b79
+:root {
+  --bg:#0b1020; --panel:#121a2b; --panel2:#182238;
+  --line:#293650; --text:#edf2ff; --muted:#91a0bb;
+  --blue:#648cff; --purple:#9b7bff; --green:#39c99a;
+  --red:#ff6b79;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;height:100vh;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,Segoe UI,Arial,sans-serif;height:100vh;overflow:hidden}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 .app{display:flex;height:100vh;width:100%}
-.sidebar{width:270px;flex-shrink:0;background:#0e1627;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px}
+.sidebar{width:270px;flex-shrink:0;background:#0e1627;
+border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px}
 .brand{font-size:22px;font-weight:800;margin:4px 0 22px}
 .brand span{color:var(--blue)}
-.side-btn,.mode-btn,.action-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.side-btn,.mode-btn,.action-btn{background:var(--panel2);color:var(--text);
+border:1px solid var(--line);border-radius:10px;padding:11px 13px}
 .side-btn{width:100%;text-align:left;margin-bottom:9px}
 .side-btn:hover,.mode-btn:hover,.action-btn:hover{border-color:var(--blue)}
-.side-heading{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;margin:20px 0 10px}
+.side-heading{font-size:11px;color:var(--muted);text-transform:uppercase;
+letter-spacing:1.3px;margin:20px 0 10px}
 .chat-list{overflow:auto;flex:1}
-.chat-item{display:flex;align-items:center;gap:6px;padding:10px;border-radius:9px;color:var(--muted);cursor:pointer;font-size:13px}
+.chat-item{display:flex;align-items:center;gap:6px;padding:10px;
+border-radius:9px;color:var(--muted);cursor:pointer;font-size:13px}
 .chat-item:hover,.chat-item.active{background:var(--panel2);color:white}
 .chat-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .delete-chat{border:0;background:transparent;color:var(--muted);padding:4px}
 .delete-chat:hover{color:var(--red)}
-.user-area{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.user-area{border-top:1px solid var(--line);padding-top:14px;
+display:flex;align-items:center;justify-content:space-between;gap:8px}
 .user-name{font-size:13px;overflow:hidden;text-overflow:ellipsis}
-.small-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:7px 9px;font-size:12px}
+.small-btn{border:1px solid var(--line);background:transparent;color:var(--muted);
+border-radius:8px;padding:7px 9px;font-size:12px}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:10px}
+.topbar{height:65px;border-bottom:1px solid var(--line);display:flex;
+align-items:center;justify-content:space-between;padding:0 22px;gap:10px}
 .top-title{font-weight:700}
 .status{font-size:12px;color:var(--green)}
 .content{flex:1;overflow:auto;padding:24px}
@@ -44,65 +53,67 @@ button{cursor:pointer}
 .welcome p{color:var(--muted);line-height:1.7}
 .chat-area{max-width:900px;margin:auto}
 .turn{margin:0 0 28px}
-.user-msg{margin-left:auto;background:#233557;border-radius:15px 15px 4px 15px;padding:13px 16px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
-.answer{margin-top:12px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.user-msg{margin-left:auto;background:#233557;border-radius:15px 15px 4px 15px;
+padding:13px 16px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer{margin-top:12px;padding:16px;background:var(--panel);
+border:1px solid var(--line);border-radius:13px;white-space:pre-wrap;
+overflow-wrap:anywhere;line-height:1.65}
 .answer-label{font-size:12px;color:var(--blue);font-weight:700;margin-bottom:8px}
 .answer.error{border-color:#773c49;color:#ff9ba5}
 .composer-wrap{padding:14px 22px 18px;border-top:1px solid var(--line)}
 .modes{display:flex;gap:8px;max-width:900px;margin:0 auto 12px;flex-wrap:wrap}
 .mode-btn{padding:8px 12px;font-size:12px}
 .mode-btn.active{background:#263d68;border-color:var(--blue);color:white}
-.composer{max-width:900px;margin:auto;display:flex;gap:10px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
-.composer textarea{flex:1;resize:none;max-height:180px;min-height:44px;background:transparent;border:0;outline:0;color:white;padding:11px}
-.send-btn{background:var(--blue);color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:700}
+.composer{max-width:900px;margin:auto;display:flex;gap:10px;align-items:flex-end;
+background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.composer textarea{flex:1;resize:none;max-height:180px;min-height:44px;
+background:transparent;border:0;outline:0;color:white;padding:11px}
+.send-btn{background:var(--blue);color:white;border:0;border-radius:10px;
+padding:12px 18px;font-weight:700}
 .send-btn:disabled{opacity:.5;cursor:not-allowed}
 .composer-note{text-align:center;color:var(--muted);font-size:11px;margin-top:9px}
-.remember-row{max-width:900px;margin:0 auto 9px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}
+.remember-row{max-width:900px;margin:0 auto 9px;display:flex;align-items:center;
+gap:10px;flex-wrap:wrap;font-size:12px}
 .remember-label{display:flex;align-items:center;gap:7px;color:#c9d6f5;cursor:pointer}
 .remember-label input{accent-color:var(--purple);width:15px;height:15px}
 .remember-help{color:var(--muted);font-size:11px}
 .panel{max-width:900px;margin:auto}
 .panel h2{margin-top:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:12px;padding:16px;margin-bottom:12px}
 .field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
 .field label{font-size:12px;color:var(--muted)}
-.field input,.field textarea,.field select,.search-input{background:#0e1728;border:1px solid var(--line);border-radius:9px;color:white;padding:11px;outline:none;width:100%}
+.field input,.field textarea,.field select,.search-input{
+background:#0e1728;border:1px solid var(--line);border-radius:9px;
+color:white;padding:11px;outline:none;width:100%}
 .field textarea{min-height:110px;resize:vertical}
-.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:700}
-.secondary{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:9px;padding:10px 13px}
+.primary{background:var(--blue);color:white;border:0;border-radius:9px;
+padding:11px 16px;font-weight:700}
+.secondary{background:var(--panel2);color:white;border:1px solid var(--line);
+border-radius:9px;padding:10px 13px}
 .danger{color:var(--red)}
 .memory-meta{font-size:11px;color:var(--muted);margin:7px 0}
+ .setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border-bottom:0}.setting-row strong{display:block;margin-bottom:5px}.setting-row small{color:var(--muted);line-height:1.5;display:block}.switch{width:48px;height:26px;accent-color:var(--blue);flex-shrink:0}
+ .summary-card{background:#182743;border:1px solid #38527d;border-radius:12px;padding:15px 17px;margin:0 0 20px;line-height:1.6}.summary-card h3{margin:0 0 8px;font-size:14px;color:#a9c2ff}.summary-meta{font-size:11px;color:var(--muted);margin-top:8px}
 .memory-content{white-space:pre-wrap;line-height:1.5;font-size:13px}
 .memory-actions{display:flex;gap:7px;margin-top:12px}
-.auth-screen{height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#1a2b4b,#0b1020 65%)}
-.auth-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
+.auth-screen{height:100vh;display:flex;align-items:center;justify-content:center;
+padding:20px;background:radial-gradient(circle at top,#1a2b4b,#0b1020 65%)}
+.auth-card{width:100%;max-width:420px;background:var(--panel);
+border:1px solid var(--line);border-radius:18px;padding:28px}
 .auth-card h1{margin:0 0 8px}
 .auth-card p{color:var(--muted);font-size:13px;line-height:1.6}
 .auth-tabs{display:flex;gap:8px;margin:18px 0}
 .auth-tabs button{flex:1}
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:13px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#253653;border:1px solid var(--line);padding:11px 17px;border-radius:10px;z-index:20;font-size:13px;max-width:90%}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:#253653;border:1px solid var(--line);padding:11px 17px;
+border-radius:10px;z-index:20;font-size:13px;max-width:90%}
 .loading{color:var(--muted);font-size:13px;padding:12px}
-.studio-nav{margin-top:8px}
-.studio-view{max-width:1000px;margin:0 auto}
-.studio-input{width:100%;background:#0e1728;color:white;border:1px solid var(--line);border-radius:9px;padding:11px}
-.studio-output{width:100%;min-height:280px;background:#080e19;color:#e9f0ff;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto}
-.studio-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-.preview-frame{width:100%;height:360px;background:white;border:1px solid var(--line);border-radius:10px}
-.image-preview{max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#080e19}
-.mobile-menu{display:none}
-.summary-card{max-width:900px;margin:0 auto 20px;background:#17243a;border:1px solid #405477;border-radius:12px;padding:14px 16px}
-.summary-title{color:#9db8ff;font-size:12px;font-weight:700;margin-bottom:8px}
-.summary-content{color:#dce6fa;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
-.setting-row:last-child{border-bottom:0}
-.setting-name{font-weight:700;font-size:14px}
-.setting-description{color:var(--muted);font-size:12px;line-height:1.5;margin-top:5px}
-.setting-toggle{width:19px;height:19px;accent-color:var(--blue);flex-shrink:0}
-.setting-status{color:var(--green);font-size:12px;margin-top:12px;line-height:1.5}
+.studio-nav{margin-top:8px}.studio-view{max-width:1000px;margin:0 auto}.studio-input{width:100%;background:#0e1728;color:white;border:1px solid var(--line);border-radius:9px;padding:11px}.studio-output{width:100%;min-height:280px;background:#080e19;color:#e9f0ff;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto}.studio-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.muted{color:var(--muted);font-size:13px;line-height:1.6}.preview-frame{width:100%;height:360px;background:white;border:1px solid var(--line);border-radius:10px}.image-preview{max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#080e19}.mobile-menu{display:none}
 @media(max-width:760px){
- .sidebar{position:fixed;z-index:10;left:-285px;top:0;bottom:0;transition:left .2s;box-shadow:10px 0 30px #0008}
+ .sidebar{position:fixed;z-index:10;left:-285px;top:0;bottom:0;
+ transition:left .2s;box-shadow:10px 0 30px #0008}
  .sidebar.open{left:0}
  .mobile-menu{display:block}
  .content{padding:16px}
@@ -132,15 +143,21 @@ button{cursor:pointer}
    </div>
    <div class="field">
     <label>Username</label>
-    <input id="username" required minlength="3" maxlength="30" autocomplete="username" placeholder="your_username">
+    <input id="username" required minlength="3" maxlength="30"
+     autocomplete="username" placeholder="your_username">
    </div>
    <div class="field">
     <label>Password</label>
-    <input id="password" type="password" required minlength="10" maxlength="128" autocomplete="current-password">
+    <input id="password" type="password" required minlength="10"
+     maxlength="128" autocomplete="current-password">
    </div>
-   <button class="primary" id="authSubmit" type="submit" style="width:100%">Login</button>
+   <button class="primary" id="authSubmit" type="submit" style="width:100%">
+    Login
+   </button>
   </form>
-  <div class="notice" id="authNotice">Your account and chat history are stored in your connected cloud database.</div>
+  <div class="notice" id="authNotice">
+   Your account and chat history are stored in your connected cloud database.
+  </div>
  </div>
 </div>
 
@@ -156,9 +173,14 @@ button{cursor:pointer}
   <button class="side-btn studio-nav" id="fileNav">▧ File Studio</button>
   <button class="side-btn studio-nav" id="imageNav">▣ Image Studio</button>
   <div class="side-heading">Cloud Chat History</div>
-  <div id="chatList" class="chat-list"><div class="loading">Loading conversations...</div></div>
+  <div id="chatList" class="chat-list">
+   <div class="loading">Loading conversations...</div>
+  </div>
   <div class="user-area">
-   <div><div class="user-name" id="userName">User</div><div class="status">● Connected</div></div>
+   <div>
+    <div class="user-name" id="userName">User</div>
+    <div class="status">● Connected</div>
+   </div>
    <button class="small-btn" id="logoutBtn">Logout</button>
   </div>
  </aside>
@@ -178,100 +200,87 @@ button{cursor:pointer}
      <h1>Think with two minds.</h1>
      <p>Welcome to DualMind AI. Choose an AI mode and start a conversation.</p>
     </div>
-    <div id="summaryCard" class="summary-card hidden">
-     <div class="summary-title">✧ CONVERSATION SUMMARY</div>
-     <div id="summaryContent" class="summary-content"></div>
-    </div>
     <div class="chat-area" id="messages"></div>
    </div>
 
    <div id="memoryView" class="panel hidden">
     <h2>✧ My Long-term Memory</h2>
-    <p class="muted">Save important information for future conversations.</p>
+    <p style="color:var(--muted);font-size:13px">
+     Save important information for future conversations.
+    </p>
     <div class="card">
      <h3 id="memoryFormTitle">Add a Memory</h3>
      <form id="memoryForm">
-      <div class="field"><label>Category</label><select id="memoryCategory"><option value="project">Project</option><option value="work">Work</option><option value="personal">Personal</option></select></div>
-      <div class="field"><label>Title</label><input id="memoryTitle" required maxlength="200"></div>
-      <div class="field"><label>Content</label><textarea id="memoryContent" required maxlength="10000"></textarea></div>
-      <div class="field"><label>Importance (1-5)</label><select id="memoryImportance"><option value="3">3 - Normal</option><option value="4">4 - Important</option><option value="5">5 - Very important</option><option value="2">2 - Low</option><option value="1">1 - Lowest</option></select></div>
+      <div class="field">
+       <label>Category</label>
+       <select id="memoryCategory">
+        <option value="project">Project</option>
+        <option value="work">Work</option>
+        <option value="personal">Personal</option>
+       </select>
+      </div>
+      <div class="field">
+       <label>Title</label>
+       <input id="memoryTitle" required maxlength="200">
+      </div>
+      <div class="field">
+       <label>Content</label>
+       <textarea id="memoryContent" required maxlength="10000"></textarea>
+      </div>
+      <div class="field">
+       <label>Importance (1-5)</label>
+       <select id="memoryImportance">
+        <option value="3">3 - Normal</option>
+        <option value="4">4 - Important</option>
+        <option value="5">5 - Very important</option>
+        <option value="2">2 - Low</option>
+        <option value="1">1 - Lowest</option>
+       </select>
+      </div>
       <button class="primary" type="submit" id="memorySaveBtn">Save Memory</button>
       <button class="secondary hidden" type="button" id="cancelEditBtn">Cancel</button>
      </form>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0">
-     <input class="search-input" id="memorySearch" placeholder="Search memories..." style="flex:1;min-width:160px">
-     <select id="memoryFilter" class="search-input" style="width:auto"><option value="">All categories</option><option value="project">Project</option><option value="work">Work</option><option value="personal">Personal</option></select>
+     <input class="search-input" id="memorySearch" placeholder="Search memories..."
+      style="flex:1;min-width:160px">
+     <select id="memoryFilter" class="search-input" style="width:auto">
+      <option value="">All categories</option>
+      <option value="project">Project</option>
+      <option value="work">Work</option>
+      <option value="personal">Personal</option>
+     </select>
      <button class="secondary" id="exportBtn">Export</button>
      <button class="secondary" id="importBtn">Import</button>
      <input type="file" id="importFile" accept=".json,application/json" class="hidden">
     </div>
     <div id="memoryList"><div class="loading">Loading memories...</div></div>
    </div>
-
    <div id="settingsView" class="panel hidden">
     <h2>⚙ Memory Settings</h2>
-    <p class="muted">Control how DualMind AI remembers information and summarizes conversations.</p>
+    <p class="muted">Control how DualMind AI stores and uses long-term memory and conversation summaries.</p>
     <div class="card">
-     <div class="setting-row">
-      <div><div class="setting-name">Smart Memory</div><div class="setting-description">Retrieve relevant saved memories to improve future AI responses.</div></div>
-      <input type="checkbox" class="setting-toggle" id="smartMemorySetting">
-     </div>
-     <div class="setting-row">
-      <div><div class="setting-name">Auto Summary</div><div class="setting-description">Automatically summarize long conversations after the configured message interval.</div></div>
-      <input type="checkbox" class="setting-toggle" id="autoSummarySetting">
-     </div>
-     <div class="setting-row">
-      <div><div class="setting-name">Memory Consent</div><div class="setting-description">Allow AI to retrieve and automatically save eligible long-term memories. Turning this off disables automatic memory extraction and memory retrieval.</div></div>
-      <input type="checkbox" class="setting-toggle" id="memoryConsentSetting">
-     </div>
-     <div class="setting-status" id="settingsStatus">Settings not loaded.</div>
-     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
-      <button class="primary" id="saveSettingsBtn">Save Settings</button>
-      <button class="secondary" id="reloadSettingsBtn">Reload</button>
-     </div>
-    </div>
-    <div class="card">
-     <h3>Cloud Memory Information</h3>
-     <p class="muted">Your saved memories and settings are stored in your connected Cloudflare D1 database and associated with your authenticated account.</p>
-     <p class="muted">Memory Consent OFF disables automatic memory extraction and retrieval. Existing manually saved memories remain stored.</p>
+     <div class="setting-row"><div><strong>Smart Memory</strong><small>Allow AI to identify and save useful long-term information from conversations.</small></div><input class="switch" type="checkbox" id="smartMemorySetting"></div>
+     <div class="setting-row"><div><strong>Auto Summary</strong><small>Automatically summarize long conversations to help preserve context.</small></div><input class="switch" type="checkbox" id="autoSummarySetting"></div>
+     <div class="setting-row"><div><strong>Memory Consent</strong><small>Allow DualMind AI to retrieve and automatically save memories. Turning this off disables both actions.</small></div><input class="switch" type="checkbox" id="memoryConsentSetting"></div>
+     <div class="studio-toolbar"><button class="primary" id="saveSettingsBtn">Save Settings</button><button class="secondary" id="reloadSettingsBtn">Reload</button></div>
+     <p class="muted" id="settingsStatus">Loading settings...</p>
     </div>
    </div>
-
    <div id="codeView" class="studio-view hidden">
     <h2>⌘ Code Studio</h2><p class="muted">Generate, explain, debug and download code using your selected AI provider.</p>
-    <div class="card">
-     <div class="field"><label>AI Provider</label><select id="codeProvider" class="studio-input"><option value="gemini">Gemini</option><option value="openai">ChatGPT</option><option value="compare">Compare</option><option value="combined">Combined</option></select></div>
-     <div class="field"><label>Programming language</label><select id="codeLanguage" class="studio-input"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Python</option><option>PHP</option><option>SQL</option><option>Java</option><option>C++</option><option>C#</option><option>TypeScript</option><option>React</option><option>Other</option></select></div>
-     <div class="field"><label>What should I build or fix?</label><textarea id="codePrompt" class="studio-input" rows="4" placeholder="Create a responsive login page..."></textarea></div>
-     <div class="studio-toolbar"><button class="primary" id="generateCodeBtn">Generate Code</button><button class="secondary" id="explainCodeBtn">Explain Code</button><button class="secondary" id="debugCodeBtn">Debug Code</button></div>
-    </div>
+    <div class="card"><div class="field"><label>AI Provider</label><select id="codeProvider" class="studio-input"><option value="gemini">Gemini</option><option value="openai">ChatGPT</option><option value="compare">Compare</option><option value="combined">Combined</option></select></div><div class="field"><label>Programming language</label><select id="codeLanguage" class="studio-input"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Python</option><option>PHP</option><option>SQL</option><option>Java</option><option>C++</option><option>C#</option><option>TypeScript</option><option>React</option><option>Other</option></select></div>
+    <div class="field"><label>What should I build or fix?</label><textarea id="codePrompt" class="studio-input" rows="4" placeholder="Create a responsive login page..."></textarea></div>
+    <div class="studio-toolbar"><button class="primary" id="generateCodeBtn">Generate Code</button><button class="secondary" id="explainCodeBtn">Explain Code</button><button class="secondary" id="debugCodeBtn">Debug Code</button></div></div>
     <div class="studio-toolbar"><input id="codeFilename" class="studio-input" style="max-width:260px" value="generated-code.html"><button class="secondary" id="downloadCodeBtn">Download Code</button><button class="secondary" id="copyCodeBtn">Copy</button><button class="secondary" id="previewCodeBtn">Preview HTML</button></div>
-    <textarea id="codeOutput" class="studio-output" spellcheck="false" placeholder="Generated code will appear here..."></textarea>
-    <div id="codePreviewWrap" class="hidden"><h3>Live Preview</h3><iframe id="codePreview" class="preview-frame" sandbox="allow-scripts"></iframe></div>
+    <textarea id="codeOutput" class="studio-output" spellcheck="false" placeholder="Generated code will appear here..."></textarea><div id="codePreviewWrap" class="hidden"><h3>Live Preview</h3><iframe id="codePreview" class="preview-frame" sandbox="allow-scripts"></iframe></div>
    </div>
-
-   <div id="fileView" class="studio-view hidden">
-    <h2>▧ File Studio</h2><p class="muted">Create downloadable files in your browser.</p>
-    <div class="card">
-     <div class="field"><label>Filename</label><input id="fileName" class="studio-input" value="my-document.txt"></div>
-     <div class="field"><label>Format</label><select id="fileFormat" class="studio-input"><option value="txt">TXT</option><option value="md">Markdown</option><option value="html">HTML</option><option value="json">JSON</option><option value="csv">CSV</option></select></div>
-     <div class="field"><label>Content</label><textarea id="fileContent" class="studio-input" rows="12" placeholder="Write or paste your document..."></textarea></div>
-     <div class="studio-toolbar"><button class="secondary" id="draftFileBtn">Draft with AI</button><button class="primary" id="downloadFileBtn">Download File</button><button class="secondary" id="printFileBtn">Print / Save as PDF</button></div>
-     <p class="muted">PDF ကို Print dialog မှ Save as PDF ရွေးပြီး သိမ်းနိုင်ပါတယ်။</p>
-    </div>
-   </div>
-
-   <div id="imageView" class="studio-view hidden">
-    <h2>▣ Image Studio</h2><p class="muted">Upload, preview and download images. AI image generation requires a configured image provider.</p>
-    <div class="card">
-     <div class="field"><label>Image generation prompt</label><textarea id="imagePrompt" class="studio-input" rows="3" placeholder="Describe your image..."></textarea></div>
-     <button class="primary" id="imageGenerateBtn">Generate Image</button>
-     <p class="muted" id="imageProviderNote">Image generation API is not configured yet. Upload and download are available below.</p>
-     <div class="field"><label>Upload image</label><input type="file" id="imageUpload" accept="image/*" class="studio-input"></div>
-     <div id="imageResultWrap" class="hidden"><img id="imageResult" class="image-preview" alt="Image preview"><div class="studio-toolbar"><button class="secondary" id="downloadImageBtn">Download Image</button><button class="secondary" id="clearImageBtn">Clear</button></div></div>
-    </div>
-   </div>
+   <div id="fileView" class="studio-view hidden"><h2>▧ File Studio</h2><p class="muted">Create downloadable files in your browser.</p><div class="card">
+    <div class="field"><label>Filename</label><input id="fileName" class="studio-input" value="my-document.txt"></div><div class="field"><label>Format</label><select id="fileFormat" class="studio-input"><option value="txt">TXT</option><option value="md">Markdown</option><option value="html">HTML</option><option value="json">JSON</option><option value="csv">CSV</option></select></div>
+    <div class="field"><label>Content</label><textarea id="fileContent" class="studio-input" rows="12" placeholder="Write or paste your document..."></textarea></div><div class="studio-toolbar"><button class="secondary" id="draftFileBtn">Draft with AI</button><button class="primary" id="downloadFileBtn">Download File</button><button class="secondary" id="printFileBtn">Print / Save as PDF</button></div><p class="muted">PDF ကို Print dialog မှ Save as PDF ရွေးပြီး သိမ်းနိုင်ပါတယ်။ DOCX/XLSX/PPTX export ကို နောက်ထပ်အဆင့်မှာ ထည့်နိုင်ပါတယ်။</p></div></div>
+   <div id="imageView" class="studio-view hidden"><h2>▣ Image Studio</h2><p class="muted">Upload, preview and download images. AI image generation requires a configured image provider.</p><div class="card">
+    <div class="field"><label>Image generation prompt</label><textarea id="imagePrompt" class="studio-input" rows="3" placeholder="Describe your image..."></textarea></div><button class="primary" id="imageGenerateBtn">Generate Image</button><p class="muted" id="imageProviderNote">Image generation API is not configured yet. Upload and download are available below.</p>
+    <div class="field"><label>Upload image</label><input type="file" id="imageUpload" accept="image/*" class="studio-input"></div><div id="imageResultWrap" class="hidden"><img id="imageResult" class="image-preview" alt="Image preview"><div class="studio-toolbar"><button class="secondary" id="downloadImageBtn">Download Image</button><button class="secondary" id="clearImageBtn">Clear</button></div></div></div></div>
   </section>
 
   <footer class="composer-wrap" id="composerWrap">
@@ -282,14 +291,20 @@ button{cursor:pointer}
     <button class="mode-btn" data-mode="combined">Combined</button>
    </div>
    <div class="remember-row">
-    <label class="remember-label"><input type="checkbox" id="rememberMessage"><span>✧ Remember this message</span></label>
+    <label class="remember-label">
+     <input type="checkbox" id="rememberMessage">
+     <span>✧ Remember this message</span>
+    </label>
     <span class="remember-help">Save this message to Personal Long-term Memory</span>
    </div>
    <div class="composer">
-    <textarea id="messageInput" rows="1" placeholder="Message DualMind AI..."></textarea>
+    <textarea id="messageInput" rows="1"
+     placeholder="Message DualMind AI..."></textarea>
     <button class="send-btn" id="sendBtn">Send ↑</button>
    </div>
-   <div class="composer-note">AI can make mistakes. Verify important information.</div>
+   <div class="composer-note">
+    AI can make mistakes. Verify important information.
+   </div>
   </footer>
  </main>
 </div>
@@ -299,688 +314,644 @@ button{cursor:pointer}
 <script>
 "use strict";
 
-const API_URL="https://dualmind-ai-api.theinsweoo711994.workers.dev";
-const TOKEN_KEY="dualmind_v4_token";
+const API_URL = "https://dualmind-ai-api.theinsweoo711994.workers.dev";
+const TOKEN_KEY = "dualmind_v4_token";
 
-let token=localStorage.getItem(TOKEN_KEY)||"";
-let currentUser=null;
-let currentConversation=null;
-let currentMode="gemini";
-let authMode="login";
-let editingMemoryId=null;
-let sending=false;
-let currentImageUrl="";
+let token = localStorage.getItem(TOKEN_KEY) || "";
+let currentUser = null;
+let currentConversation = null;
+let currentMode = "gemini";
+let authMode = "login";
+let editingMemoryId = null;
+let sending = false;
+let currentSummary = null;
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-function toast(message){
- const el=$("toast");
- el.textContent=message;
+function toast(message) {
+ const el = $("toast");
+ el.textContent = message;
  el.classList.remove("hidden");
  clearTimeout(toast.timer);
- toast.timer=setTimeout(()=>el.classList.add("hidden"),3500);
+ toast.timer = setTimeout(() => el.classList.add("hidden"), 3500);
 }
 
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,ch=>({
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[ch]));
 }
 
-async function api(path,options={}){
- const headers={"Content-Type":"application/json",...(options.headers||{})};
- if(token)headers.Authorization="Bearer "+token;
- const response=await fetch(API_URL+path,{...options,headers});
- let data={};
- try{data=await response.json()}catch{}
- if(response.status===401&&path!=="/auth/login"&&path!=="/auth/setup"){
+async function api(path, options = {}) {
+ const headers = {
+  "Content-Type":"application/json",
+  ...(options.headers || {})
+ };
+ if (token) headers.Authorization = "Bearer " + token;
+
+ const response = await fetch(API_URL + path, {
+  ...options, headers
+ });
+
+ let data = {};
+ try { data = await response.json(); } catch {}
+
+ if (response.status === 401 && path !== "/auth/login") {
   logout(false);
-  throw new Error(data.error||"Session expired. Please log in again.");
+  throw new Error(data.error || "Session expired. Please log in again.");
  }
- if(!response.ok||data.success===false){
-  throw new Error(data.error||"Request failed ("+response.status+")");
+
+ if (!response.ok || data.success === false) {
+  throw new Error(data.error || "Request failed (" + response.status + ")");
  }
  return data;
 }
 
-async function checkAPI(){
- try{
-  const r=await fetch(API_URL+"/");
-  const d=await r.json();
-  $("apiStatus").textContent=d.status==="online"?"● API Online · v"+d.version:"● API Offline";
- }catch{
-  $("apiStatus").textContent="● API Unavailable";
+async function checkAPI() {
+ try {
+  const r = await fetch(API_URL + "/");
+  const d = await r.json();
+  $("apiStatus").textContent =
+   d.status === "online" ? "● API Online · v" + d.version : "● API Offline";
+ } catch {
+  $("apiStatus").textContent = "● API Unavailable";
  }
 }
 
-function showAuth(mode="login"){
- authMode=mode;
+function showAuth(mode = "login") {
+ authMode = mode;
  $("authScreen").classList.remove("hidden");
  $("app").classList.add("hidden");
- const setup=mode==="setup";
- $("authTitle").textContent=setup?"Create Your Account":"Welcome back";
- $("authDescription").textContent=setup?"Create the first private DualMind AI account.":"Sign in to access your private AI workspace.";
- $("authSubmit").textContent=setup?"Create Account":"Login";
- $("setupKeyField").classList.toggle("hidden",!setup);
- $("loginTab").classList.toggle("primary",!setup);
- $("setupTab").classList.toggle("primary",setup);
- $("authNotice").textContent=setup?"First Setup works only once. Use the SETUP_KEY configured in your Cloudflare Worker secrets. Do not share it.":"If an account already exists, use Login.";
-}
-$("loginTab").onclick=()=>showAuth("login");
-$("setupTab").onclick=()=>showAuth("setup");
 
-$("authForm").addEventListener("submit",async e=>{
+ const setup = mode === "setup";
+ $("authTitle").textContent = setup ? "Create Your Account" : "Welcome back";
+ $("authDescription").textContent = setup
+  ? "Create the first private DualMind AI account."
+  : "Sign in to access your private AI workspace.";
+ $("authSubmit").textContent = setup ? "Create Account" : "Login";
+ $("setupKeyField").classList.toggle("hidden", !setup);
+ $("loginTab").classList.toggle("primary", !setup);
+ $("setupTab").classList.toggle("primary", setup);
+ $("authNotice").textContent = setup
+  ? "First Setup works only once. Use the SETUP_KEY configured in your Cloudflare Worker secrets. Do not share it."
+  : "If an account already exists, use Login.";
+}
+
+$("loginTab").onclick = () => showAuth("login");
+$("setupTab").onclick = () => showAuth("setup");
+
+$("authForm").addEventListener("submit", async e => {
  e.preventDefault();
- const username=$("username").value.trim().toLowerCase();
- const password=$("password").value;
- const button=$("authSubmit");
- button.disabled=true;
- button.textContent="Please wait...";
- try{
-  const body={username,password};
-  const path=authMode==="setup"?"/auth/setup":"/auth/login";
-  if(authMode==="setup")body.setup_key=$("setupKey").value;
-  const data=await api(path,{method:"POST",body:JSON.stringify(body)});
-  token=data.token;
-  localStorage.setItem(TOKEN_KEY,token);
-  currentUser=data.user;
+ const username = $("username").value.trim().toLowerCase();
+ const password = $("password").value;
+ const button = $("authSubmit");
+
+ button.disabled = true;
+ button.textContent = "Please wait...";
+
+ try {
+  const body = { username, password };
+  const path = authMode === "setup" ? "/auth/setup" : "/auth/login";
+  if (authMode === "setup") body.setup_key = $("setupKey").value;
+
+  const data = await api(path, {
+   method:"POST", body:JSON.stringify(body)
+  });
+
+  token = data.token;
+  localStorage.setItem(TOKEN_KEY, token);
+  currentUser = data.user;
   await enterApp();
- }catch(err){toast(err.message)}
- finally{
-  button.disabled=false;
-  button.textContent=authMode==="setup"?"Create Account":"Login";
+ } catch (err) {
+  toast(err.message);
+ } finally {
+  button.disabled = false;
+  button.textContent = authMode === "setup" ? "Create Account" : "Login";
  }
 });
 
-async function enterApp(){
+async function enterApp() {
  $("authScreen").classList.add("hidden");
  $("app").classList.remove("hidden");
- $("userName").textContent=currentUser?.username||"User";
+ $("userName").textContent = currentUser?.username || "User";
  showChat();
- await Promise.all([loadConversations(),checkAPI()]);
+ await Promise.all([loadConversations(), checkAPI(), loadSettings()]);
 }
 
-async function validateSession(){
- if(!token){showAuth("login");return}
- try{
-  const data=await api("/auth/me");
-  currentUser=data.user;
+async function validateSession() {
+ if (!token) {
+  showAuth("login");
+  return;
+ }
+ try {
+  const data = await api("/auth/me");
+  currentUser = data.user;
   await enterApp();
- }catch(err){
-  if(token)toast(err.message);
+ } catch (err) {
+  if (token) toast(err.message);
   showAuth("login");
  }
 }
 
-function logout(showMessage=true){
- token="";
- currentUser=null;
- currentConversation=null;
+function logout(showMessage = true) {
+ token = "";
+ currentUser = null;
+ currentConversation = null;
  localStorage.removeItem(TOKEN_KEY);
- $("messages").innerHTML="";
- $("chatList").innerHTML="";
- displaySummary(null);
+ $("messages").innerHTML = "";
+ $("chatList").innerHTML = "";
  showAuth("login");
- if(showMessage)toast("Logged out.");
+ if (showMessage) toast("Logged out.");
 }
-$("logoutBtn").onclick=()=>logout();
+$("logoutBtn").onclick = () => logout();
 
-function hideAllViews(){
- ["chatView","memoryView","settingsView","codeView","fileView","imageView"].forEach(id=>$(id).classList.add("hidden"));
-}
-
-function showChat(){
- hideAllViews();
+function showChat() {
+ ["codeView","fileView","imageView","settingsView"].forEach(id => $(id).classList.add("hidden"));
  $("chatView").classList.remove("hidden");
+ $("memoryView").classList.add("hidden");
  $("composerWrap").classList.remove("hidden");
- $("pageTitle").textContent=currentConversation?"Chat":"New Chat";
+ $("pageTitle").textContent = currentConversation ? "Chat" : "New Chat";
  $("sidebar").classList.remove("open");
 }
 
-function showMemory(){
- hideAllViews();
+function showMemory() {
+ ["codeView","fileView","imageView","settingsView"].forEach(id => $(id).classList.add("hidden"));
+ $("chatView").classList.add("hidden");
  $("memoryView").classList.remove("hidden");
  $("composerWrap").classList.add("hidden");
- $("pageTitle").textContent="My Memory";
+ $("pageTitle").textContent = "My Memory";
  $("sidebar").classList.remove("open");
  loadMemories();
 }
 
-async function showSettings(){
- hideAllViews();
+$("chatNav").onclick = showChat;
+$("memoryNav").onclick = showMemory;
+function showSettings() {
+ ["chatView","memoryView","codeView","fileView","imageView"].forEach(id => $(id).classList.add("hidden"));
  $("settingsView").classList.remove("hidden");
  $("composerWrap").classList.add("hidden");
- $("pageTitle").textContent="Memory Settings";
+ $("pageTitle").textContent = "Memory Settings";
  $("sidebar").classList.remove("open");
- await loadSettings();
+ loadSettings();
 }
+$("settingsNav").onclick = showSettings;
+$("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
 
-function showStudio(name,title){
- hideAllViews();
- $(name+"View").classList.remove("hidden");
- $("composerWrap").classList.add("hidden");
- $("pageTitle").textContent=title;
- $("sidebar").classList.remove("open");
-}
-
-$("chatNav").onclick=showChat;
-$("memoryNav").onclick=showMemory;
-$("settingsNav").onclick=showSettings;
-$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
-$("codeNav").onclick=()=>showStudio("code","Code Studio");
-$("fileNav").onclick=()=>showStudio("file","File Studio");
-$("imageNav").onclick=()=>showStudio("image","Image Studio");
-
-function displaySummary(summary){
- const card=$("summaryCard");
- const content=$("summaryContent");
- let text="";
- if(typeof summary==="string")text=summary;
- else if(summary&&typeof summary==="object")text=summary.summary||"";
- if(text.trim()){
-  content.textContent=text;
-  card.classList.remove("hidden");
- }else{
-  content.textContent="";
-  card.classList.add("hidden");
- }
-}
-
-function newChat(){
- currentConversation=null;
- $("messages").innerHTML="";
- displaySummary(null);
+function newChat() {
+ currentConversation = null;
+ currentSummary = null;
+ $("messages").innerHTML = "";
  $("welcome").classList.remove("hidden");
  showChat();
- document.querySelectorAll(".chat-item").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".chat-item").forEach(x => x.classList.remove("active"));
  $("messageInput").focus();
 }
-$("newChatBtn").onclick=newChat;
+$("newChatBtn").onclick = newChat;
 
-async function loadConversations(){
- try{
-  const data=await api("/conversations");
-  const list=$("chatList");
-  list.innerHTML="";
-  if(!data.conversations?.length){
-   list.innerHTML='<div class="loading">No conversations yet.</div>';
+async function loadConversations() {
+ try {
+  const data = await api("/conversations");
+  const list = $("chatList");
+  list.innerHTML = "";
+
+  if (!data.conversations?.length) {
+   list.innerHTML = '<div class="loading">No conversations yet.</div>';
    return;
   }
-  data.conversations.forEach(c=>{
-   const item=document.createElement("div");
-   item.className="chat-item"+(Number(c.id)===Number(currentConversation)?" active":"");
-   const title=document.createElement("span");
-   title.className="chat-title";
-   title.textContent=c.title||"New Chat";
-   title.onclick=()=>openConversation(c.id);
-   const del=document.createElement("button");
-   del.className="delete-chat";
-   del.textContent="×";
-   del.title="Delete conversation";
-   del.onclick=async e=>{
+
+  data.conversations.forEach(c => {
+   const item = document.createElement("div");
+   item.className = "chat-item" +
+    (Number(c.id) === Number(currentConversation) ? " active" : "");
+
+   const title = document.createElement("span");
+   title.className = "chat-title";
+   title.textContent = c.title || "New Chat";
+   title.onclick = () => openConversation(c.id);
+
+   const del = document.createElement("button");
+   del.className = "delete-chat";
+   del.textContent = "×";
+   del.title = "Delete conversation";
+   del.onclick = async e => {
     e.stopPropagation();
-    if(!confirm("Delete this conversation permanently?"))return;
-    try{
-     await api("/conversations/"+c.id,{method:"DELETE"});
-     if(Number(currentConversation)===Number(c.id))newChat();
+    if (!confirm("Delete this conversation permanently?")) return;
+    try {
+     await api("/conversations/" + c.id, {method:"DELETE"});
+     if (Number(currentConversation) === Number(c.id)) newChat();
      await loadConversations();
      toast("Conversation deleted.");
-    }catch(err){toast(err.message)}
+    } catch (err) { toast(err.message); }
    };
-   item.append(title,del);
+
+   item.append(title, del);
    list.appendChild(item);
   });
- }catch(err){toast(err.message)}
+ } catch (err) { toast(err.message); }
 }
 
-function addTurn(userText,answers=[]){
+function addTurn(userText, answers = [], error = false) {
  $("welcome").classList.add("hidden");
- const turn=document.createElement("div");
- turn.className="turn";
- const user=document.createElement("div");
- user.className="user-msg";
- user.textContent=userText;
+ const turn = document.createElement("div");
+ turn.className = "turn";
+
+ const user = document.createElement("div");
+ user.className = "user-msg";
+ user.textContent = userText;
  turn.appendChild(user);
- answers.forEach(a=>{
-  const box=document.createElement("div");
-  box.className="answer"+(a.error?" error":"");
-  const label=document.createElement("div");
-  label.className="answer-label";
-  label.textContent=a.label;
-  const body=document.createElement("div");
-  body.textContent=a.text;
-  box.append(label,body);
+
+ answers.forEach(a => {
+  const box = document.createElement("div");
+  box.className = "answer" + (a.error ? " error" : "");
+
+  const label = document.createElement("div");
+  label.className = "answer-label";
+  label.textContent = a.label;
+
+  const body = document.createElement("div");
+  body.textContent = a.text;
+
+  box.append(label, body);
   turn.appendChild(box);
  });
+
  $("messages").appendChild(turn);
- $("content").scrollTop=$("content").scrollHeight;
+ $("content").scrollTop = $("content").scrollHeight;
  return turn;
 }
 
-function resultAnswers(data){
- if(data.mode==="compare"){
-  return [
-   data.gemini?.success
-    ?{label:"GEMINI",text:data.gemini.reply||"No response"}
-    :{label:"GEMINI · ERROR",text:data.gemini?.error||"No response",error:true},
-   data.openai?.success
-    ?{label:"CHATGPT",text:data.openai.reply||"No response"}
-    :{label:"CHATGPT · ERROR",text:data.openai?.error||"No response",error:true}
-  ];
+function resultAnswers(data) {
+ if (data.mode === "compare") {
+  const arr = [];
+  if (data.gemini?.success) {
+   arr.push({label:"GEMINI",text:data.gemini.reply});
+  } else {
+   arr.push({label:"GEMINI · ERROR",text:data.gemini?.error || "No response",error:true});
+  }
+  if (data.openai?.success) {
+   arr.push({label:"CHATGPT",text:data.openai.reply});
+  } else {
+   arr.push({label:"CHATGPT · ERROR",text:data.openai?.error || "No response",error:true});
+  }
+  return arr;
  }
- if(data.mode==="combined"){
-  return [{label:"DUALMIND · COMBINED ANSWER",text:data.reply||"No response"}];
+
+ if (data.mode === "combined") {
+  return [{label:"DUALMIND · COMBINED ANSWER",text:data.reply || "No response"}];
  }
+
  return [{
-  label:data.provider==="openai"?"CHATGPT":"GEMINI",
-  text:data.reply||"No response"
+  label:data.provider === "openai" ? "CHATGPT" : "GEMINI",
+  text:data.reply || "No response"
  }];
 }
 
-async function sendMessage(){
- const input=$("messageInput");
- const message=input.value.trim();
- if(!message||sending)return;
- sending=true;
- $("sendBtn").disabled=true;
- input.value="";
- input.style.height="44px";
- const turn=addTurn(message,[{label:"DUALMIND AI",text:"Thinking..."}]);
- try{
-  const body={
-   message,
-   provider:currentMode,
-   remember:$("rememberMessage").checked
-  };
-  $("rememberMessage").checked=false;
-  if(currentConversation)body.conversation_id=currentConversation;
-  const data=await api("/",{method:"POST",body:JSON.stringify(body)});
-  currentConversation=data.conversation_id;
+async function sendMessage() {
+ const input = $("messageInput");
+ const message = input.value.trim();
+ if (!message || sending) return;
+
+ sending = true;
+ $("sendBtn").disabled = true;
+ input.value = "";
+ input.style.height = "44px";
+
+ const turn = addTurn(message, [{label:"DUALMIND AI",text:"Thinking..."}]);
+
+ try {
+  const rememberThisMessage = $("rememberMessage").checked;
+  const body = {message, provider:currentMode, remember:rememberThisMessage};
+  // One-click memory saving is opt-in and defaults to off.
+  $("rememberMessage").checked = false;
+  if (currentConversation) body.conversation_id = currentConversation;
+
+  const data = await api("/", {
+   method:"POST", body:JSON.stringify(body)
+  });
+
+  currentConversation = data.conversation_id;
   turn.remove();
-  addTurn(message,resultAnswers(data));
+  addTurn(message, resultAnswers(data));
 
-  if(data.saved_memory){
-   toast("✧ Memory saved successfully.");
-  }else if(Number(data.auto_memories_saved||0)>0){
-   toast("✧ "+data.auto_memories_saved+" new memory item(s) saved.");
-  }
-
-  if(data.summary_updated&&currentConversation){
-   try{
-    const sd=await api("/summaries?conversation_id="+encodeURIComponent(currentConversation));
-    displaySummary(sd.summary);
-    toast("Conversation summary updated.");
-   }catch(err){console.warn("Summary refresh failed:",err)}
-  }
+  const notices = [];
+  if (data.memory_used) notices.push("memory used");
+  if (data.saved_memory || Number(data.auto_memories_saved) > 0) notices.push("memory saved");
+  if (data.summary_updated) notices.push("conversation summary updated");
+  if (notices.length) toast("DualMind: " + notices.join(" · ") + ".");
   await loadConversations();
- }catch(err){
+ } catch (err) {
   turn.remove();
-  addTurn(message,[{label:"ERROR",text:err.message,error:true}]);
- }finally{
-  sending=false;
-  $("sendBtn").disabled=false;
+  addTurn(message, [{label:"ERROR",text:err.message,error:true}]);
+ } finally {
+  sending = false;
+  $("sendBtn").disabled = false;
   input.focus();
  }
 }
 
-$("sendBtn").onclick=sendMessage;
-$("messageInput").addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
+$("sendBtn").onclick = sendMessage;
+$("messageInput").addEventListener("keydown", e => {
+ if (e.key === "Enter" && !e.shiftKey) {
+  e.preventDefault();
+  sendMessage();
+ }
 });
-$("messageInput").addEventListener("input",e=>{
- e.target.style.height="44px";
- e.target.style.height=Math.min(e.target.scrollHeight,180)+"px";
+$("messageInput").addEventListener("input", e => {
+ e.target.style.height = "44px";
+ e.target.style.height = Math.min(e.target.scrollHeight,180) + "px";
 });
 
-document.querySelectorAll(".mode-btn").forEach(btn=>{
- btn.onclick=()=>{
-  currentMode=btn.dataset.mode;
-  document.querySelectorAll(".mode-btn").forEach(b=>b.classList.toggle("active",b===btn));
+document.querySelectorAll(".mode-btn").forEach(btn => {
+ btn.onclick = () => {
+  currentMode = btn.dataset.mode;
+  document.querySelectorAll(".mode-btn").forEach(b =>
+   b.classList.toggle("active", b === btn)
+  );
  };
 });
 
-async function openConversation(id){
- try{
-  const data=await api("/history?conversation_id="+encodeURIComponent(id));
-  currentConversation=data.conversation.id;
-  $("messages").innerHTML="";
-  displaySummary(data.summary);
-  let turn=null;
-  for(const m of data.messages||[]){
-   if(m.role==="user"){
-    if(turn)addTurn(turn.user,turn.answers);
-    turn={user:m.content,answers:[]};
-   }else if(m.role==="assistant"&&turn){
-    const labels={gemini:"GEMINI",openai:"CHATGPT",combined:"DUALMIND · COMBINED"};
+function renderSummary(summary) {
+ currentSummary = summary || null;
+ const old = $("conversationSummary");
+ if (old) old.remove();
+ if (!summary || !summary.summary) return;
+ const card = document.createElement("div");
+ card.id = "conversationSummary";
+ card.className = "summary-card";
+ const heading = document.createElement("h3"); heading.textContent = "✧ Conversation Summary";
+ const body = document.createElement("div"); body.textContent = summary.summary;
+ const meta = document.createElement("div"); meta.className = "summary-meta";
+ const count = summary.message_count != null ? " · " + summary.message_count + " messages" : "";
+ const updated = summary.updated_at ? " · Updated " + new Date(summary.updated_at).toLocaleString() : "";
+ meta.textContent = "Saved context" + count + updated;
+ card.append(heading, body, meta);
+ $("messages").prepend(card);
+}
+
+async function openConversation(id) {
+ try {
+  const data = await api("/history?conversation_id=" + encodeURIComponent(id));
+  currentConversation = data.conversation.id;
+  $("messages").innerHTML = "";
+  renderSummary(data.summary);
+  $("welcome").classList.toggle("hidden", data.messages.length > 0);
+
+  let currentTurn = null;
+  for (const m of data.messages) {
+   if (m.role === "user") {
+    currentTurn = {user:m.content,answers:[]};
+    continue;
+   }
+   if (m.role === "assistant" && currentTurn) {
+    const labels = {
+     gemini:"GEMINI",
+     openai:"CHATGPT",
+     combined:"DUALMIND · COMBINED"
+    };
+    currentTurn.answers.push({
+     label:labels[m.provider] || String(m.provider).toUpperCase(),
+     text:m.content
+    });
+    // Compare mode stores two assistant rows; combined stores three.
+    // Keep them together until the next user message.
+   }
+  }
+
+  // Rebuild turns using user messages as boundaries.
+  $("messages").innerHTML = "";
+  let turn = null;
+  for (const m of data.messages) {
+   if (m.role === "user") {
+    if (turn) addTurn(turn.user, turn.answers);
+    turn = {user:m.content,answers:[]};
+   } else if (m.role === "assistant" && turn) {
+    const labels = {gemini:"GEMINI",openai:"CHATGPT",combined:"DUALMIND · COMBINED"};
     turn.answers.push({
-     label:labels[m.provider]||String(m.provider||"AI").toUpperCase(),
+     label:labels[m.provider] || String(m.provider).toUpperCase(),
      text:m.content
     });
    }
   }
-  if(turn)addTurn(turn.user,turn.answers);
-  $("welcome").classList.toggle("hidden",(data.messages||[]).length>0);
+  if (turn) addTurn(turn.user,turn.answers);
+  renderSummary(data.summary);
+
+  $("welcome").classList.toggle("hidden", data.messages.length > 0);
   showChat();
   await loadConversations();
- }catch(err){toast(err.message)}
+ } catch (err) { toast(err.message); }
 }
 
-// MEMORY SETTINGS
-async function loadSettings(){
- const status=$("settingsStatus");
- status.textContent="Loading settings...";
- try{
-  const data=await api("/settings");
-  const s=data.settings||{};
-  $("smartMemorySetting").checked=String(s.smart_memory)==="true";
-  $("autoSummarySetting").checked=String(s.auto_summary)==="true";
-  $("memoryConsentSetting").checked=String(s.memory_consent)==="true";
-  status.textContent="✓ Settings loaded from Cloudflare.";
-  status.style.color="var(--green)";
- }catch(err){
-  status.textContent="Unable to load settings: "+err.message;
-  status.style.color="var(--red)";
- }
-}
-
-async function saveSettings(){
- const button=$("saveSettingsBtn");
- const status=$("settingsStatus");
- button.disabled=true;
- button.textContent="Saving...";
- status.textContent="Saving settings...";
- try{
-  const settings={
-   smart_memory:$("smartMemorySetting").checked?"true":"false",
-   auto_summary:$("autoSummarySetting").checked?"true":"false",
-   memory_consent:$("memoryConsentSetting").checked?"true":"false"
-  };
-  await api("/settings",{method:"PUT",body:JSON.stringify(settings)});
-  status.textContent="✓ Settings saved successfully.";
-  status.style.color="var(--green)";
-  toast("Memory settings saved.");
- }catch(err){
-  status.textContent="Save failed: "+err.message;
-  status.style.color="var(--red)";
+async function loadSettings() {
+ if (!token) return;
+ $("settingsStatus").textContent = "Loading settings...";
+ try {
+  const data = await api("/settings");
+  const settings = data.settings || {};
+  $("smartMemorySetting").checked = settings.smart_memory !== "false";
+  $("autoSummarySetting").checked = settings.auto_summary !== "false";
+  $("memoryConsentSetting").checked = settings.memory_consent !== "false";
+  $("settingsStatus").textContent = "Settings loaded from your cloud account.";
+ } catch (err) {
+  $("settingsStatus").textContent = "Unable to load settings: " + err.message;
   toast(err.message);
- }finally{
-  button.disabled=false;
-  button.textContent="Save Settings";
  }
 }
-$("saveSettingsBtn").onclick=saveSettings;
-$("reloadSettingsBtn").onclick=loadSettings;
+async function saveSettings() {
+ const button = $("saveSettingsBtn");
+ button.disabled = true; button.textContent = "Saving...";
+ const settings = {
+  smart_memory: $("smartMemorySetting").checked ? "true" : "false",
+  auto_summary: $("autoSummarySetting").checked ? "true" : "false",
+  memory_consent: $("memoryConsentSetting").checked ? "true" : "false"
+ };
+ try {
+  await api("/settings", {method:"PUT", body:JSON.stringify(settings)});
+  $("settingsStatus").textContent = "Settings saved successfully.";
+  toast("Memory settings saved.");
+ } catch (err) {
+  $("settingsStatus").textContent = "Save failed: " + err.message;
+  toast(err.message);
+ } finally { button.disabled = false; button.textContent = "Save Settings"; }
+}
+$("saveSettingsBtn").onclick = saveSettings;
+$("reloadSettingsBtn").onclick = loadSettings;
 
-// MEMORY MANAGEMENT
-async function loadMemories(){
- const list=$("memoryList");
- list.innerHTML='<div class="loading">Loading memories...</div>';
- try{
-  const q=$("memorySearch").value.trim();
-  const category=$("memoryFilter").value;
-  const params=new URLSearchParams();
-  if(q)params.set("q",q);
-  if(category)params.set("category",category);
-  const data=await api("/memories?"+params.toString());
-  list.innerHTML="";
-  if(!data.memories?.length){
-   list.innerHTML='<div class="loading">No memories found.</div>';
+async function loadMemories() {
+ const list = $("memoryList");
+ list.innerHTML = '<div class="loading">Loading memories...</div>';
+
+ try {
+  const q = $("memorySearch").value.trim();
+  const category = $("memoryFilter").value;
+  const params = new URLSearchParams();
+  if (q) params.set("q",q);
+  if (category) params.set("category",category);
+
+  const data = await api("/memories?" + params.toString());
+  list.innerHTML = "";
+
+  if (!data.memories?.length) {
+   list.innerHTML = '<div class="loading">No memories found.</div>';
    return;
   }
-  data.memories.forEach(m=>{
-   const card=document.createElement("div");
-   card.className="card";
-   const title=document.createElement("strong");
-   title.textContent=m.title;
-   const meta=document.createElement("div");
-   meta.className="memory-meta";
-   meta.textContent=(m.category||"personal").toUpperCase()+" · Importance "+m.importance;
-   const content=document.createElement("div");
-   content.className="memory-content";
-   content.textContent=m.content;
-   const actions=document.createElement("div");
-   actions.className="memory-actions";
-   const edit=document.createElement("button");
-   edit.className="secondary";
-   edit.textContent="Edit";
-   edit.onclick=()=>editMemory(m);
-   const del=document.createElement("button");
-   del.className="secondary danger";
-   del.textContent="Delete";
-   del.onclick=async()=>{
-    if(!confirm("Delete this memory?"))return;
-    try{
-     await api("/memories/"+m.id,{method:"DELETE"});
+
+  data.memories.forEach(m => {
+   const card = document.createElement("div");
+   card.className = "card";
+
+   const title = document.createElement("strong");
+   title.textContent = m.title;
+
+   const meta = document.createElement("div");
+   meta.className = "memory-meta";
+   meta.textContent = (m.category || "personal").toUpperCase() +
+    " · Importance " + m.importance;
+
+   const content = document.createElement("div");
+   content.className = "memory-content";
+   content.textContent = m.content;
+
+   const actions = document.createElement("div");
+   actions.className = "memory-actions";
+
+   const edit = document.createElement("button");
+   edit.className = "secondary";
+   edit.textContent = "Edit";
+   edit.onclick = () => editMemory(m);
+
+   const del = document.createElement("button");
+   del.className = "secondary danger";
+   del.textContent = "Delete";
+   del.onclick = async () => {
+    if (!confirm("Delete this memory?")) return;
+    try {
+     await api("/memories/" + m.id,{method:"DELETE"});
      await loadMemories();
      toast("Memory deleted.");
-    }catch(err){toast(err.message)}
+    } catch (err) { toast(err.message); }
    };
+
    actions.append(edit,del);
    card.append(title,meta,content,actions);
    list.appendChild(card);
   });
- }catch(err){
-  list.innerHTML='<div class="loading">Unable to load memories.</div>';
+ } catch (err) {
+  list.innerHTML = '<div class="loading">Unable to load memories.</div>';
   toast(err.message);
  }
 }
 
-function editMemory(m){
- editingMemoryId=m.id;
- $("memoryFormTitle").textContent="Edit Memory";
- $("memoryCategory").value=m.category;
- $("memoryTitle").value=m.title;
- $("memoryContent").value=m.content;
- $("memoryImportance").value=String(m.importance||3);
- $("memorySaveBtn").textContent="Update Memory";
+function editMemory(m) {
+ editingMemoryId = m.id;
+ $("memoryFormTitle").textContent = "Edit Memory";
+ $("memoryCategory").value = m.category;
+ $("memoryTitle").value = m.title;
+ $("memoryContent").value = m.content;
+ $("memoryImportance").value = String(m.importance || 3);
+ $("memorySaveBtn").textContent = "Update Memory";
  $("cancelEditBtn").classList.remove("hidden");
  $("memoryFormTitle").scrollIntoView({behavior:"smooth"});
 }
 
-function resetMemoryForm(){
- editingMemoryId=null;
+function resetMemoryForm() {
+ editingMemoryId = null;
  $("memoryForm").reset();
- $("memoryFormTitle").textContent="Add a Memory";
- $("memorySaveBtn").textContent="Save Memory";
+ $("memoryFormTitle").textContent = "Add a Memory";
+ $("memorySaveBtn").textContent = "Save Memory";
  $("cancelEditBtn").classList.add("hidden");
 }
-$("cancelEditBtn").onclick=resetMemoryForm;
+$("cancelEditBtn").onclick = resetMemoryForm;
 
-$("memoryForm").addEventListener("submit",async e=>{
+$("memoryForm").addEventListener("submit", async e => {
  e.preventDefault();
- const body={
+
+ const body = {
   category:$("memoryCategory").value,
   title:$("memoryTitle").value.trim(),
   content:$("memoryContent").value.trim(),
   importance:Number($("memoryImportance").value),
   source:"manual"
  };
- try{
-  if(editingMemoryId){
-   await api("/memories/"+editingMemoryId,{method:"PUT",body:JSON.stringify(body)});
+
+ try {
+  if (editingMemoryId) {
+   // Backend PUT updates category, title and content.
+   await api("/memories/" + editingMemoryId,{
+    method:"PUT",body:JSON.stringify(body)
+   });
    toast("Memory updated.");
-  }else{
-   await api("/memories",{method:"POST",body:JSON.stringify(body)});
+  } else {
+   await api("/memories",{
+    method:"POST",body:JSON.stringify(body)
+   });
    toast("Memory saved.");
   }
   resetMemoryForm();
   await loadMemories();
- }catch(err){toast(err.message)}
+ } catch (err) { toast(err.message); }
 });
 
-$("memorySearch").addEventListener("input",()=>{
+$("memorySearch").addEventListener("input", () => {
  clearTimeout(loadMemories.timer);
- loadMemories.timer=setTimeout(loadMemories,350);
+ loadMemories.timer = setTimeout(loadMemories,350);
 });
-$("memoryFilter").onchange=loadMemories;
+$("memoryFilter").onchange = loadMemories;
 
-$("exportBtn").onclick=async()=>{
- try{
-  const data=await api("/memories/export");
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download="dualmind-memories.json";a.click();
+$("exportBtn").onclick = async () => {
+ try {
+  const data = await api("/memories/export");
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "dualmind-memories.json";
+  a.click();
   URL.revokeObjectURL(url);
   toast("Memory export downloaded.");
- }catch(err){toast(err.message)}
+ } catch (err) { toast(err.message); }
 };
 
-$("importBtn").onclick=()=>$("importFile").click();
-$("importFile").onchange=async e=>{
- const file=e.target.files[0];
- if(!file)return;
- try{
-  const parsed=JSON.parse(await file.text());
-  const memories=Array.isArray(parsed)?parsed:parsed.memories;
-  if(!Array.isArray(memories))throw new Error("Invalid memory JSON file.");
-  if(memories.length>500)throw new Error("Maximum 500 memories per import.");
-  const data=await api("/memories/import",{method:"POST",body:JSON.stringify({memories})});
-  toast("Imported "+data.imported+" memories.");
-  await loadMemories();
- }catch(err){toast(err.message)}
- e.target.value="";
-};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = async e => {
+ const file = e.target.files[0];
+ if (!file) return;
+ try {
+  const parsed = JSON.parse(await file.text());
+  const memories = Array.isArray(parsed) ? parsed : parsed.memories;
+  if (!Array.isArray(memories)) throw new Error("Invalid memory JSON file.");
+  if (memories.length > 500) throw new Error("Maximum 500 memories per import.");
 
-// STUDIO MODULES
-function downloadText(content,name,type="text/plain;charset=utf-8"){
- const blob=new Blob([content],{type});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download=name;
- document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1200);
-}
-
-function cleanName(n,fallback){
- return String(n||fallback).trim().replace(/[\\/:*?"<>|]+/g,"-")||fallback;
-}
-
-async function codeTask(task){
- const prompt=$("codePrompt").value.trim();
- const existing=$("codeOutput").value.trim();
- if(!prompt&&!existing)return toast("Enter a task or code first.");
- const lang=$("codeLanguage").value;
- const message=task==="generate"
-  ?`Create complete working ${lang} code for: ${prompt}. Return code only, without Markdown fences.`
-  :task==="explain"
-  ?`Explain this ${lang} code clearly:\n${existing||prompt}`
-  :`Debug and fix this ${lang} code. Return complete corrected code and briefly explain fixes.\n${existing||prompt}\n\nIssue: ${prompt}`;
- const id=task==="generate"?"generateCodeBtn":task==="explain"?"explainCodeBtn":"debugCodeBtn";
- const b=$(id),old=b.textContent;
- b.disabled=true;b.textContent="Working...";
- try{
-  const d=await api("/",{method:"POST",body:JSON.stringify({message,provider:$("codeProvider").value||currentMode})});
-  let out=d.reply||d.gemini?.reply||d.openai?.reply||"No response";
-  if(d.mode==="compare"){
-   out="GEMINI:\n"+(d.gemini?.reply||d.gemini?.error||"No response")+"\n\nCHATGPT:\n"+(d.openai?.reply||d.openai?.error||"No response");
-  }
-  $("codeOutput").value=out.replace(/^```[\w-]*\s*/i,"").replace(/\s*```$/i,"");
-  const ext={HTML:"html",CSS:"css",JavaScript:"js",Python:"py",PHP:"php",SQL:"sql",Java:"java","C++":"cpp","C#":"cs",TypeScript:"ts",React:"jsx"}[lang]||"txt";
-  if($("codeFilename").value==="generated-code.html")$("codeFilename").value="generated-code."+ext;
-  toast("Code response ready.");
- }catch(e){toast(e.message)}
- finally{b.disabled=false;b.textContent=old}
-}
-$("generateCodeBtn").onclick=()=>codeTask("generate");
-$("explainCodeBtn").onclick=()=>codeTask("explain");
-$("debugCodeBtn").onclick=()=>codeTask("debug");
-
-$("downloadCodeBtn").onclick=()=>{
- if(!$("codeOutput").value.trim())return toast("No code to download.");
- downloadText($("codeOutput").value,cleanName($("codeFilename").value,"code.txt"));
-};
-$("copyCodeBtn").onclick=async()=>{
- try{await navigator.clipboard.writeText($("codeOutput").value);toast("Copied.")}
- catch{toast("Clipboard permission unavailable.")}
-};
-$("previewCodeBtn").onclick=()=>{
- const code=$("codeOutput").value;
- if(!code.trim())return toast("No code to preview.");
- $("codePreview").srcdoc=code;
- $("codePreviewWrap").classList.remove("hidden");
-};
-
-$("fileFormat").onchange=()=>{
- const f=$("fileFormat").value,n=$("fileName");
- const base=(n.value||"document").replace(/\.[^.]+$/,"");
- n.value=(base||"document")+"."+f;
-};
-
-$("draftFileBtn").onclick=async()=>{
- const request=$("fileContent").value.trim()||prompt("Describe the document to draft:");
- if(!request)return;
- const b=$("draftFileBtn");
- b.disabled=true;b.textContent="Drafting...";
- try{
-  const d=await api("/",{
-   method:"POST",
-   body:JSON.stringify({
-    message:"Create a complete document in "+$("fileFormat").value+" format based on this request. Return only the document content, without Markdown fences:\n"+request,
-    provider:currentMode
-   })
+  const data = await api("/memories/import",{
+   method:"POST",body:JSON.stringify({memories})
   });
-  $("fileContent").value=d.reply||"";
-  toast("Document draft ready.");
- }catch(e){toast(e.message)}
- finally{b.disabled=false;b.textContent="Draft with AI"}
+  toast("Imported " + data.imported + " memories.");
+  await loadMemories();
+ } catch (err) { toast(err.message); }
+ e.target.value = "";
 };
 
-$("downloadFileBtn").onclick=()=>{
- const f=$("fileFormat").value,c=$("fileContent").value;
- if(!c.trim())return toast("Enter file content first.");
- if(f==="json"){try{JSON.parse(c)}catch{return toast("Invalid JSON.")}}
- const mime={
-  txt:"text/plain;charset=utf-8",
-  md:"text/markdown;charset=utf-8",
-  html:"text/html;charset=utf-8",
-  json:"application/json;charset=utf-8",
-  csv:"text/csv;charset=utf-8"
- }[f];
- downloadText(c,cleanName($("fileName").value,"document."+f),mime);
- toast("File downloaded.");
-};
 
-$("printFileBtn").onclick=()=>{
- const c=$("fileContent").value;
- if(!c.trim())return toast("Enter content first.");
- const w=window.open("","_blank");
- if(!w)return toast("Allow pop-ups to print or save PDF.");
- w.document.write('<!doctype html><meta charset="utf-8"><title>Document</title><style>body{font:12pt Arial;white-space:pre-wrap;line-height:1.5;margin:25mm;color:#111}</style><body>'+escapeHTML(c)+'</body>');
- w.document.close();w.focus();
- setTimeout(()=>w.print(),300);
-};
+// DualMind AI v4.3 Studio modules
+let currentImageUrl = "";
+function showStudio(name,title){["chatView","memoryView","settingsView","codeView","fileView","imageView"].forEach(id=>$(id).classList.add("hidden"));$(name+"View").classList.remove("hidden");$("composerWrap").classList.add("hidden");$("pageTitle").textContent=title;$("sidebar").classList.remove("open");}
+$("codeNav").onclick=()=>showStudio("code","Code Studio");
+$("fileNav").onclick=()=>showStudio("file","File Studio");
+$("imageNav").onclick=()=>showStudio("image","Image Studio");
+function downloadText(content,name,type="text/plain;charset=utf-8"){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);}
+function cleanName(n,fallback){return String(n||fallback).trim().replace(/[\\/:*?"<>|]+/g,"-")||fallback;}
+async function codeTask(task){const prompt=$("codePrompt").value.trim(),existing=$("codeOutput").value.trim();if(!prompt&&!existing)return toast("Enter a task or code first.");const lang=$("codeLanguage").value;let message=task==="generate"?`Create complete working ${lang} code for: ${prompt}. Return code only, without Markdown fences.`:task==="explain"?`Explain this ${lang} code clearly:\n${existing||prompt}`:`Debug and fix this ${lang} code. Return complete corrected code and briefly explain fixes.\n${existing||prompt}\n\nIssue: ${prompt}`;const id=task==="generate"?"generateCodeBtn":task==="explain"?"explainCodeBtn":"debugCodeBtn",b=$(id),old=b.textContent;b.disabled=true;b.textContent="Working...";try{const d=await api("/",{method:"POST",body:JSON.stringify({message,provider:$("codeProvider").value||currentMode})});let out=d.reply||d.gemini?.reply||d.openai?.reply||"No response";if(d.mode==="compare")out="GEMINI:\n"+(d.gemini?.reply||d.gemini?.error||"No response")+"\n\nCHATGPT:\n"+(d.openai?.reply||d.openai?.error||"No response");$("codeOutput").value=out.replace(/^```[\w-]*\s*/i,"").replace(/\s*```$/i,"");const ext={HTML:"html",CSS:"css",JavaScript:"js",Python:"py",PHP:"php",SQL:"sql",Java:"java","C++":"cpp","C#":"cs",TypeScript:"ts",React:"jsx"}[lang]||"txt";if($("codeFilename").value==="generated-code.html")$("codeFilename").value="generated-code."+ext;toast("Code response ready.");}catch(e){toast(e.message);}finally{b.disabled=false;b.textContent=old;}}
+$("generateCodeBtn").onclick=()=>codeTask("generate");$("explainCodeBtn").onclick=()=>codeTask("explain");$("debugCodeBtn").onclick=()=>codeTask("debug");
+$("downloadCodeBtn").onclick=()=>{if(!$("codeOutput").value.trim())return toast("No code to download.");downloadText($("codeOutput").value,cleanName($("codeFilename").value,"code.txt"));};
+$("copyCodeBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("codeOutput").value);toast("Copied.");}catch{toast("Clipboard permission unavailable.");}};
+$("previewCodeBtn").onclick=()=>{const code=$("codeOutput").value;if(!code.trim())return toast("No code to preview.");$("codePreview").srcdoc=code;$("codePreviewWrap").classList.remove("hidden");};
+$("fileFormat").onchange=()=>{const f=$("fileFormat").value,n=$("fileName"),base=(n.value||"document").replace(/\.[^.]+$/,'');n.value=(base||"document")+"."+f;};
+$("draftFileBtn").onclick=async()=>{const request=$("fileContent").value.trim()||prompt("Describe the document to draft:");if(!request)return;const b=$("draftFileBtn");b.disabled=true;b.textContent="Drafting...";try{const d=await api("/",{method:"POST",body:JSON.stringify({message:"Create a complete document in "+$("fileFormat").value+" format based on this request. Return only the document content, without Markdown fences:\n"+request,provider:currentMode})});$("fileContent").value=d.reply||"";toast("Document draft ready.");}catch(e){toast(e.message);}finally{b.disabled=false;b.textContent="Draft with AI";}};
+$("downloadFileBtn").onclick=()=>{const f=$("fileFormat").value,c=$("fileContent").value;if(!c.trim())return toast("Enter file content first.");if(f==="json"){try{JSON.parse(c);}catch{return toast("Invalid JSON.");}}const mime={txt:"text/plain;charset=utf-8",md:"text/markdown;charset=utf-8",html:"text/html;charset=utf-8",json:"application/json;charset=utf-8",csv:"text/csv;charset=utf-8"}[f];downloadText(c,cleanName($("fileName").value,"document."+f),mime);toast("File downloaded.");};
+$("printFileBtn").onclick=()=>{const c=$("fileContent").value;if(!c.trim())return toast("Enter content first.");const w=window.open("","_blank");if(!w)return toast("Allow pop-ups to print or save PDF.");w.document.write('<!doctype html><meta charset="utf-8"><title>Document</title><style>body{font:12pt Arial;white-space:pre-wrap;line-height:1.5;margin:25mm;color:#111}</style><body>'+escapeHTML(c)+'</body>');w.document.close();w.focus();setTimeout(()=>w.print(),300);};
+$("imageUpload").onchange=e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("image/"))return toast("Select an image file.");if(currentImageUrl)URL.revokeObjectURL(currentImageUrl);currentImageUrl=URL.createObjectURL(f);$("imageResult").src=currentImageUrl;$("imageResultWrap").classList.remove("hidden");$("downloadImageBtn").onclick=()=>{const a=document.createElement("a");a.href=currentImageUrl;a.download=cleanName(f.name,"image.png");a.click();};};
+$("clearImageBtn").onclick=()=>{if(currentImageUrl)URL.revokeObjectURL(currentImageUrl);currentImageUrl="";$("imageResult").removeAttribute("src");$("imageResultWrap").classList.add("hidden");$("imageUpload").value="";};
+$("imageGenerateBtn").onclick=()=>toast("Image generation provider is not connected. Configure an image API to enable generation.");
 
-// IMAGE STUDIO
-$("imageUpload").onchange=e=>{
- const f=e.target.files?.[0];
- if(!f)return;
- if(!f.type.startsWith("image/"))return toast("Select an image file.");
- if(currentImageUrl)URL.revokeObjectURL(currentImageUrl);
- currentImageUrl=URL.createObjectURL(f);
- $("imageResult").src=currentImageUrl;
- $("imageResultWrap").classList.remove("hidden");
- $("downloadImageBtn").onclick=()=>{
-  const a=document.createElement("a");
-  a.href=currentImageUrl;
-  a.download=cleanName(f.name,"image.png");
-  a.click();
- };
-};
-
-$("clearImageBtn").onclick=()=>{
- if(currentImageUrl)URL.revokeObjectURL(currentImageUrl);
- currentImageUrl="";
- $("imageResult").removeAttribute("src");
- $("imageResultWrap").classList.add("hidden");
- $("imageUpload").value="";
-};
-
-$("imageGenerateBtn").onclick=()=>{
- toast("Image generation provider is not connected. Configure an image API to enable generation.");
-};
-
-// STARTUP
 checkAPI();
 validateSession();
 </script>
