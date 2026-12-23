@@ -3,886 +3,816 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101321">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
 <title>DualMind AI</title>
-
 <style>
-:root{
-  --bg:#101321;
-  --panel:#1c2235;
-  --panel2:#252c43;
-  --border:#343b55;
-  --accent:#818cf8;
-  --text:#f8fafc;
-  --muted:#9ca3af;
+:root {
+  --bg:#0b1020; --panel:#121a2b; --panel2:#182238;
+  --line:#293650; --text:#edf2ff; --muted:#91a0bb;
+  --blue:#648cff; --purple:#9b7bff; --green:#39c99a;
+  --red:#ff6b79;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-button,textarea{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,Segoe UI,Arial,sans-serif;height:100vh;overflow:hidden}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.app{
-  display:flex;
-  min-height:100vh;
-}
-.sidebar{
-  width:260px;
-  flex-shrink:0;
-  background:#151a2b;
-  border-right:1px solid var(--border);
-  padding:18px;
-  display:flex;
-  flex-direction:column;
-}
-.logo{
-  font-size:22px;
-  font-weight:bold;
-  color:#a5b4fc;
-  margin-bottom:22px;
-}
-.new-chat{
-  width:100%;
-  padding:13px;
-  background:#6366f1;
-  border:0;
-  color:white;
-  border-radius:10px;
-  margin-bottom:22px;
-}
-.section-label{
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:10px;
-}
-.history{
-  flex:1;
-  overflow-y:auto;
-}
-.history-item{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  padding:11px;
-  border-radius:8px;
-  margin-bottom:5px;
-  color:#d1d5db;
-  cursor:pointer;
-  font-size:13px;
-}
-.history-item:hover,
-.history-item.active{
-  background:var(--panel2);
-}
-.history-name{
-  flex:1;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-}
-.delete-chat{
-  background:transparent;
-  border:0;
-  color:#9ca3af;
-  padding:3px 5px;
-}
-.delete-chat:hover{color:#f87171}
-.sidebar-footer{
-  color:#687087;
-  font-size:11px;
-  margin-top:15px;
-}
-.main{
-  flex:1;
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-}
-.topbar{
-  padding:16px 22px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.topbar-title{
-  font-weight:bold;
-  color:#a5b4fc;
-}
-.workspace{
-  width:100%;
-  max-width:900px;
-  margin:auto;
-  padding:30px 22px;
-  flex:1;
-}
-.welcome{
-  text-align:center;
-  padding:20px 0 25px;
-}
-.welcome h1{
-  font-size:34px;
-  margin:10px 0;
-}
-.welcome p{color:var(--muted)}
-.modes{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-  margin:25px 0;
-}
-.mode{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:10px;
-  color:white;
-  padding:13px 5px;
-  font-size:14px;
-}
-.mode small{
-  display:block;
-  color:var(--muted);
-  margin-top:6px;
-  font-size:11px;
-}
-.mode.active{
-  border:2px solid var(--accent);
-  background:#292e49;
-}
-.chat-area{
-  min-height:100px;
-}
-.message-group{
-  margin:25px 0;
-}
-.question{
-  background:#292e49;
-  padding:14px 17px;
-  border-radius:12px;
-  margin-left:auto;
-  max-width:90%;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  line-height:1.6;
-}
-.answer{
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:17px;
-  border-radius:12px;
-  margin-top:12px;
-  overflow-wrap:anywhere;
-}
-.answer-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:12px;
-}
-.answer-title{
-  color:#a5b4fc;
-  font-weight:bold;
-}
-.copy-btn{
-  background:#303851;
-  color:#cbd5e1;
-  border:0;
-  border-radius:6px;
-  padding:7px 10px;
-  font-size:12px;
-}
-.copy-btn:hover{background:#414b68}
-.answer-content{
-  line-height:1.75;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  font-size:14px;
-}
-.answer-content strong{color:#c7d2fe}
-.answer-content code{
-  background:#101321;
-  padding:2px 5px;
-  border-radius:4px;
-}
-.error{color:#fca5a5}
-.composer{
-  position:sticky;
-  bottom:0;
-  background:var(--bg);
-  padding:15px 22px 20px;
-  border-top:1px solid var(--border);
-}
-.composer-inner{
-  max-width:900px;
-  margin:auto;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:14px;
-}
-textarea{
-  width:100%;
-  min-height:75px;
-  max-height:220px;
-  resize:vertical;
-  background:transparent;
-  color:white;
-  border:0;
-  outline:none;
-  font-size:15px;
-  line-height:1.5;
-}
-textarea::placeholder{color:#8992a8}
-.composer-actions{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.hint{color:#8992a8;font-size:11px}
-.send{
-  background:#6366f1;
-  color:white;
-  border:0;
-  padding:11px 23px;
-  border-radius:8px;
-}
-.send:hover{background:#4f46e5}
-button:disabled{opacity:.5;cursor:not-allowed}
-.status{
-  color:#a5b4fc;
-  text-align:center;
-  font-size:12px;
-  margin-top:12px;
-  white-space:pre-wrap;
-}
-.empty{
-  color:var(--muted);
-  text-align:center;
-  padding:30px;
-}
+.hidden{display:none!important}
+.app{display:flex;height:100vh;width:100%}
+.sidebar{width:270px;flex-shrink:0;background:#0e1627;
+border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px}
+.brand{font-size:22px;font-weight:800;margin:4px 0 22px}
+.brand span{color:var(--blue)}
+.side-btn,.mode-btn,.action-btn{background:var(--panel2);color:var(--text);
+border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.side-btn{width:100%;text-align:left;margin-bottom:9px}
+.side-btn:hover,.mode-btn:hover,.action-btn:hover{border-color:var(--blue)}
+.side-heading{font-size:11px;color:var(--muted);text-transform:uppercase;
+letter-spacing:1.3px;margin:20px 0 10px}
+.chat-list{overflow:auto;flex:1}
+.chat-item{display:flex;align-items:center;gap:6px;padding:10px;
+border-radius:9px;color:var(--muted);cursor:pointer;font-size:13px}
+.chat-item:hover,.chat-item.active{background:var(--panel2);color:white}
+.chat-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.delete-chat{border:0;background:transparent;color:var(--muted);padding:4px}
+.delete-chat:hover{color:var(--red)}
+.user-area{border-top:1px solid var(--line);padding-top:14px;
+display:flex;align-items:center;justify-content:space-between;gap:8px}
+.user-name{font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.small-btn{border:1px solid var(--line);background:transparent;color:var(--muted);
+border-radius:8px;padding:7px 9px;font-size:12px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:65px;border-bottom:1px solid var(--line);display:flex;
+align-items:center;justify-content:space-between;padding:0 22px;gap:10px}
+.top-title{font-weight:700}
+.status{font-size:12px;color:var(--green)}
+.content{flex:1;overflow:auto;padding:24px}
+.welcome{max-width:700px;margin:12vh auto;text-align:center}
+.welcome h1{font-size:34px;margin-bottom:10px}
+.welcome p{color:var(--muted);line-height:1.7}
+.chat-area{max-width:900px;margin:auto}
+.turn{margin:0 0 28px}
+.user-msg{margin-left:auto;background:#233557;border-radius:15px 15px 4px 15px;
+padding:13px 16px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer{margin-top:12px;padding:16px;background:var(--panel);
+border:1px solid var(--line);border-radius:13px;white-space:pre-wrap;
+overflow-wrap:anywhere;line-height:1.65}
+.answer-label{font-size:12px;color:var(--blue);font-weight:700;margin-bottom:8px}
+.answer.error{border-color:#773c49;color:#ff9ba5}
+.composer-wrap{padding:14px 22px 18px;border-top:1px solid var(--line)}
+.modes{display:flex;gap:8px;max-width:900px;margin:0 auto 12px;flex-wrap:wrap}
+.mode-btn{padding:8px 12px;font-size:12px}
+.mode-btn.active{background:#263d68;border-color:var(--blue);color:white}
+.composer{max-width:900px;margin:auto;display:flex;gap:10px;align-items:flex-end;
+background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.composer textarea{flex:1;resize:none;max-height:180px;min-height:44px;
+background:transparent;border:0;outline:0;color:white;padding:11px}
+.send-btn{background:var(--blue);color:white;border:0;border-radius:10px;
+padding:12px 18px;font-weight:700}
+.send-btn:disabled{opacity:.5;cursor:not-allowed}
+.composer-note{text-align:center;color:var(--muted);font-size:11px;margin-top:9px}
+.panel{max-width:900px;margin:auto}
+.panel h2{margin-top:0}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:12px;padding:16px;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
+.field label{font-size:12px;color:var(--muted)}
+.field input,.field textarea,.field select,.search-input{
+background:#0e1728;border:1px solid var(--line);border-radius:9px;
+color:white;padding:11px;outline:none;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.primary{background:var(--blue);color:white;border:0;border-radius:9px;
+padding:11px 16px;font-weight:700}
+.secondary{background:var(--panel2);color:white;border:1px solid var(--line);
+border-radius:9px;padding:10px 13px}
+.danger{color:var(--red)}
+.memory-meta{font-size:11px;color:var(--muted);margin:7px 0}
+.memory-content{white-space:pre-wrap;line-height:1.5;font-size:13px}
+.memory-actions{display:flex;gap:7px;margin-top:12px}
+.auth-screen{height:100vh;display:flex;align-items:center;justify-content:center;
+padding:20px;background:radial-gradient(circle at top,#1a2b4b,#0b1020 65%)}
+.auth-card{width:100%;max-width:420px;background:var(--panel);
+border:1px solid var(--line);border-radius:18px;padding:28px}
+.auth-card h1{margin:0 0 8px}
+.auth-card p{color:var(--muted);font-size:13px;line-height:1.6}
+.auth-tabs{display:flex;gap:8px;margin:18px 0}
+.auth-tabs button{flex:1}
+.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:#253653;border:1px solid var(--line);padding:11px 17px;
+border-radius:10px;z-index:20;font-size:13px;max-width:90%}
+.loading{color:var(--muted);font-size:13px;padding:12px}
 .mobile-menu{display:none}
-@media(max-width:700px){
-  .sidebar{
-    position:fixed;
-    z-index:10;
-    top:0;bottom:0;left:0;
-    transform:translateX(-100%);
-    transition:.2s;
-    box-shadow:5px 0 25px #0006;
-  }
-  .sidebar.open{transform:translateX(0)}
-  .mobile-menu{display:block}
-  .topbar{padding:13px}
-  .workspace{padding:15px}
-  .welcome h1{font-size:26px}
-  .modes{grid-template-columns:repeat(2,1fr)}
-  .composer{padding:10px}
-  .question{max-width:96%}
+@media(max-width:760px){
+ .sidebar{position:fixed;z-index:10;left:-285px;top:0;bottom:0;
+ transition:left .2s;box-shadow:10px 0 30px #0008}
+ .sidebar.open{left:0}
+ .mobile-menu{display:block}
+ .content{padding:16px}
+ .topbar{padding:0 14px}
+ .composer-wrap{padding:10px}
+ .welcome{margin:9vh auto}
+ .welcome h1{font-size:27px}
+ .user-msg{max-width:94%}
 }
 </style>
 </head>
-
 <body>
-<div class="app">
 
-<aside class="sidebar" id="sidebar">
-  <div class="logo">✦ DualMind AI</div>
-  <button class="new-chat" onclick="newChat()">＋ New Chat</button>
-  <div class="section-label">CHAT HISTORY</div>
-  <div class="history" id="history"></div>
-  <div class="sidebar-footer">DualMind AI © 2026<br>Personal AI Workspace</div>
-</aside>
-
-<section class="main">
-
-  <header class="topbar">
-    <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
-    <div class="topbar-title">✦ DualMind AI</div>
-    <div style="font-size:12px;color:#9ca3af">Personal Workspace</div>
-  </header>
-
-  <main class="workspace">
-
-    <div class="welcome" id="welcome">
-      <h1>One Platform. Two AI Brains.</h1>
-      <p>Your Personal AI Workspace</p>
-    </div>
-
-    <div class="modes">
-      <button class="mode active" data-mode="Gemini">
-        ✨ Gemini
-        <small>Google AI</small>
-      </button>
-      <button class="mode" data-mode="ChatGPT">
-        ◉ ChatGPT
-        <small>OpenAI</small>
-      </button>
-      <button class="mode" data-mode="Both">
-        ⇄ Both AI
-        <small>Compare answers</small>
-      </button>
-      <button class="mode" data-mode="Combined">
-        ✦ Combined
-        <small>Unified answer</small>
-      </button>
-    </div>
-
-    <div class="chat-area" id="chatArea">
-      <div class="empty">Start a new conversation with DualMind AI.</div>
-    </div>
-
-    <div class="status" id="status">Selected AI: Gemini</div>
-
-  </main>
-
-  <footer class="composer">
-    <div class="composer-inner">
-      <textarea id="question"
-        placeholder="Ask anything..."
-      ></textarea>
-      <div class="composer-actions">
-        <span class="hint">Ctrl + Enter to send</span>
-        <button class="send" id="sendBtn" onclick="sendMessage()">Send ↑</button>
-      </div>
-    </div>
-  </footer>
-
-</section>
+<div id="authScreen" class="auth-screen">
+ <div class="auth-card">
+  <div class="brand">DualMind <span>AI</span></div>
+  <h1 id="authTitle">Welcome back</h1>
+  <p id="authDescription">Sign in to access your private AI workspace.</p>
+  <div class="auth-tabs">
+   <button class="secondary" id="loginTab">Login</button>
+   <button class="secondary" id="setupTab">First Setup</button>
+  </div>
+  <form id="authForm">
+   <div class="field hidden" id="setupKeyField">
+    <label>Setup Key</label>
+    <input id="setupKey" type="password" autocomplete="off">
+   </div>
+   <div class="field">
+    <label>Username</label>
+    <input id="username" required minlength="3" maxlength="30"
+     autocomplete="username" placeholder="your_username">
+   </div>
+   <div class="field">
+    <label>Password</label>
+    <input id="password" type="password" required minlength="10"
+     maxlength="128" autocomplete="current-password">
+   </div>
+   <button class="primary" id="authSubmit" type="submit" style="width:100%">
+    Login
+   </button>
+  </form>
+  <div class="notice" id="authNotice">
+   Your account and chat history are stored in your connected cloud database.
+  </div>
+ </div>
 </div>
 
+<div id="app" class="app hidden">
+ <aside class="sidebar" id="sidebar">
+  <div class="brand">DualMind <span>AI</span></div>
+  <button class="side-btn" id="newChatBtn">＋ New Chat</button>
+  <button class="side-btn" id="chatNav">▤ Chat</button>
+  <button class="side-btn" id="memoryNav">✧ My Memory</button>
+  <div class="side-heading">Cloud Chat History</div>
+  <div id="chatList" class="chat-list">
+   <div class="loading">Loading conversations...</div>
+  </div>
+  <div class="user-area">
+   <div>
+    <div class="user-name" id="userName">User</div>
+    <div class="status">● Connected</div>
+   </div>
+   <button class="small-btn" id="logoutBtn">Logout</button>
+  </div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div style="display:flex;align-items:center;gap:12px">
+    <button class="small-btn mobile-menu" id="menuBtn">☰</button>
+    <div class="top-title" id="pageTitle">New Chat</div>
+   </div>
+   <div class="status" id="apiStatus">Checking API...</div>
+  </header>
+
+  <section class="content" id="content">
+   <div id="chatView">
+    <div class="welcome" id="welcome">
+     <h1>Think with two minds.</h1>
+     <p>Welcome to DualMind AI. Choose an AI mode and start a conversation.</p>
+    </div>
+    <div class="chat-area" id="messages"></div>
+   </div>
+
+   <div id="memoryView" class="panel hidden">
+    <h2>✧ My Long-term Memory</h2>
+    <p style="color:var(--muted);font-size:13px">
+     Save important information for future conversations.
+    </p>
+    <div class="card">
+     <h3 id="memoryFormTitle">Add a Memory</h3>
+     <form id="memoryForm">
+      <div class="field">
+       <label>Category</label>
+       <select id="memoryCategory">
+        <option value="project">Project</option>
+        <option value="work">Work</option>
+        <option value="personal">Personal</option>
+       </select>
+      </div>
+      <div class="field">
+       <label>Title</label>
+       <input id="memoryTitle" required maxlength="200">
+      </div>
+      <div class="field">
+       <label>Content</label>
+       <textarea id="memoryContent" required maxlength="10000"></textarea>
+      </div>
+      <div class="field">
+       <label>Importance (1-5)</label>
+       <select id="memoryImportance">
+        <option value="3">3 - Normal</option>
+        <option value="4">4 - Important</option>
+        <option value="5">5 - Very important</option>
+        <option value="2">2 - Low</option>
+        <option value="1">1 - Lowest</option>
+       </select>
+      </div>
+      <button class="primary" type="submit" id="memorySaveBtn">Save Memory</button>
+      <button class="secondary hidden" type="button" id="cancelEditBtn">Cancel</button>
+     </form>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0">
+     <input class="search-input" id="memorySearch" placeholder="Search memories..."
+      style="flex:1;min-width:160px">
+     <select id="memoryFilter" class="search-input" style="width:auto">
+      <option value="">All categories</option>
+      <option value="project">Project</option>
+      <option value="work">Work</option>
+      <option value="personal">Personal</option>
+     </select>
+     <button class="secondary" id="exportBtn">Export</button>
+     <button class="secondary" id="importBtn">Import</button>
+     <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+    </div>
+    <div id="memoryList"><div class="loading">Loading memories...</div></div>
+   </div>
+  </section>
+
+  <footer class="composer-wrap" id="composerWrap">
+   <div class="modes">
+    <button class="mode-btn active" data-mode="gemini">Gemini</button>
+    <button class="mode-btn" data-mode="openai">ChatGPT</button>
+    <button class="mode-btn" data-mode="compare">Compare</button>
+    <button class="mode-btn" data-mode="combined">Combined</button>
+   </div>
+   <div class="composer">
+    <textarea id="messageInput" rows="1"
+     placeholder="Message DualMind AI..."></textarea>
+    <button class="send-btn" id="sendBtn">Send ↑</button>
+   </div>
+   <div class="composer-note">
+    AI can make mistakes. Verify important information.
+   </div>
+  </footer>
+ </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
 <script>
-const API_URL =
-"https://dualmind-ai-api.theinsweoo711994.workers.dev/";
+"use strict";
 
-const STORAGE_KEY = "dualmind_history_v2";
+const API_URL = "https://dualmind-ai-api.theinsweoo711994.workers.dev";
+const TOKEN_KEY = "dualmind_v4_token";
 
-let selectedMode = "Gemini";
-let conversations = loadHistory();
-let currentChatId = null;
-let busy = false;
+let token = localStorage.getItem(TOKEN_KEY) || "";
+let currentUser = null;
+let currentConversation = null;
+let currentMode = "gemini";
+let authMode = "login";
+let editingMemoryId = null;
+let sending = false;
 
-const questionInput = document.getElementById("question");
-const statusBox = document.getElementById("status");
-const chatArea = document.getElementById("chatArea");
-const sendBtn = document.getElementById("sendBtn");
-const historyBox = document.getElementById("history");
-const welcome = document.getElementById("welcome");
+const $ = id => document.getElementById(id);
 
-function loadHistory(){
-  try{
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(data) ? data : [];
-  }catch(e){
-    return [];
-  }
+function toast(message) {
+ const el = $("toast");
+ el.textContent = message;
+ el.classList.remove("hidden");
+ clearTimeout(toast.timer);
+ toast.timer = setTimeout(() => el.classList.add("hidden"), 3500);
 }
 
-function saveHistory(){
-  try{
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(conversations)
-    );
-  }catch(e){
-    statusBox.textContent =
-      "History storage is full. Delete old chats.";
-  }
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
 }
 
-function makeId(){
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2,7);
+async function api(path, options = {}) {
+ const headers = {
+  "Content-Type":"application/json",
+  ...(options.headers || {})
+ };
+ if (token) headers.Authorization = "Bearer " + token;
+
+ const response = await fetch(API_URL + path, {
+  ...options, headers
+ });
+
+ let data = {};
+ try { data = await response.json(); } catch {}
+
+ if (response.status === 401 && path !== "/auth/login") {
+  logout(false);
+  throw new Error(data.error || "Session expired. Please log in again.");
+ }
+
+ if (!response.ok || data.success === false) {
+  throw new Error(data.error || "Request failed (" + response.status + ")");
+ }
+ return data;
 }
 
-function newChat(){
-  if(busy) return;
-
-  currentChatId = null;
-  questionInput.value = "";
-  chatArea.innerHTML =
-    '<div class="empty">Start a new conversation with DualMind AI.</div>';
-
-  welcome.style.display = "block";
-  statusBox.textContent = "Selected AI: " + selectedMode;
-
-  renderHistory();
-
-  document.getElementById("sidebar").classList.remove("open");
+async function checkAPI() {
+ try {
+  const r = await fetch(API_URL + "/");
+  const d = await r.json();
+  $("apiStatus").textContent =
+   d.status === "online" ? "● API Online · v" + d.version : "● API Offline";
+ } catch {
+  $("apiStatus").textContent = "● API Unavailable";
+ }
 }
 
-function toggleSidebar(){
-  document.getElementById("sidebar").classList.toggle("open");
+function showAuth(mode = "login") {
+ authMode = mode;
+ $("authScreen").classList.remove("hidden");
+ $("app").classList.add("hidden");
+
+ const setup = mode === "setup";
+ $("authTitle").textContent = setup ? "Create Your Account" : "Welcome back";
+ $("authDescription").textContent = setup
+  ? "Create the first private DualMind AI account."
+  : "Sign in to access your private AI workspace.";
+ $("authSubmit").textContent = setup ? "Create Account" : "Login";
+ $("setupKeyField").classList.toggle("hidden", !setup);
+ $("loginTab").classList.toggle("primary", !setup);
+ $("setupTab").classList.toggle("primary", setup);
+ $("authNotice").textContent = setup
+  ? "First Setup works only once. Use the SETUP_KEY configured in your Cloudflare Worker secrets. Do not share it."
+  : "If an account already exists, use Login.";
 }
 
-function selectMode(mode){
-  selectedMode = mode;
+$("loginTab").onclick = () => showAuth("login");
+$("setupTab").onclick = () => showAuth("setup");
 
-  document.querySelectorAll(".mode").forEach(btn=>{
-    btn.classList.toggle(
-      "active",
-      btn.dataset.mode === mode
-    );
+$("authForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ const username = $("username").value.trim().toLowerCase();
+ const password = $("password").value;
+ const button = $("authSubmit");
+
+ button.disabled = true;
+ button.textContent = "Please wait...";
+
+ try {
+  const body = { username, password };
+  const path = authMode === "setup" ? "/auth/setup" : "/auth/login";
+  if (authMode === "setup") body.setup_key = $("setupKey").value;
+
+  const data = await api(path, {
+   method:"POST", body:JSON.stringify(body)
   });
 
-  statusBox.textContent = "Selected AI: " + mode;
-}
-
-document.querySelectorAll(".mode").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    selectMode(btn.dataset.mode);
-  });
+  token = data.token;
+  localStorage.setItem(TOKEN_KEY, token);
+  currentUser = data.user;
+  await enterApp();
+ } catch (err) {
+  toast(err.message);
+ } finally {
+  button.disabled = false;
+  button.textContent = authMode === "setup" ? "Create Account" : "Login";
+ }
 });
 
-function renderHistory(){
-  historyBox.replaceChildren();
-
-  conversations.slice().reverse().forEach(chat=>{
-    const item = document.createElement("div");
-    item.className = "history-item" +
-      (chat.id === currentChatId ? " active" : "");
-
-    const name = document.createElement("span");
-    name.className = "history-name";
-    name.textContent = chat.title || "New Chat";
-
-    name.addEventListener("click",()=>openChat(chat.id));
-
-    const del = document.createElement("button");
-    del.className = "delete-chat";
-    del.textContent = "×";
-    del.title = "Delete chat";
-
-    del.addEventListener("click",e=>{
-      e.stopPropagation();
-      deleteChat(chat.id);
-    });
-
-    item.append(name,del);
-    historyBox.appendChild(item);
-  });
+async function enterApp() {
+ $("authScreen").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("userName").textContent = currentUser?.username || "User";
+ showChat();
+ await Promise.all([loadConversations(), checkAPI()]);
 }
 
-function deleteChat(id){
-  if(busy) return;
+async function validateSession() {
+ if (!token) {
+  showAuth("login");
+  return;
+ }
+ try {
+  const data = await api("/auth/me");
+  currentUser = data.user;
+  await enterApp();
+ } catch (err) {
+  if (token) toast(err.message);
+  showAuth("login");
+ }
+}
 
-  if(!confirm("Delete this conversation?")) return;
+function logout(showMessage = true) {
+ token = "";
+ currentUser = null;
+ currentConversation = null;
+ localStorage.removeItem(TOKEN_KEY);
+ $("messages").innerHTML = "";
+ $("chatList").innerHTML = "";
+ showAuth("login");
+ if (showMessage) toast("Logged out.");
+}
+$("logoutBtn").onclick = () => logout();
 
-  conversations = conversations.filter(c=>c.id !== id);
+function showChat() {
+ $("chatView").classList.remove("hidden");
+ $("memoryView").classList.add("hidden");
+ $("composerWrap").classList.remove("hidden");
+ $("pageTitle").textContent = currentConversation ? "Chat" : "New Chat";
+ $("sidebar").classList.remove("open");
+}
 
-  if(currentChatId === id){
-    currentChatId = null;
-    newChat();
+function showMemory() {
+ $("chatView").classList.add("hidden");
+ $("memoryView").classList.remove("hidden");
+ $("composerWrap").classList.add("hidden");
+ $("pageTitle").textContent = "My Memory";
+ $("sidebar").classList.remove("open");
+ loadMemories();
+}
+
+$("chatNav").onclick = showChat;
+$("memoryNav").onclick = showMemory;
+$("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
+
+function newChat() {
+ currentConversation = null;
+ $("messages").innerHTML = "";
+ $("welcome").classList.remove("hidden");
+ showChat();
+ document.querySelectorAll(".chat-item").forEach(x => x.classList.remove("active"));
+ $("messageInput").focus();
+}
+$("newChatBtn").onclick = newChat;
+
+async function loadConversations() {
+ try {
+  const data = await api("/conversations");
+  const list = $("chatList");
+  list.innerHTML = "";
+
+  if (!data.conversations?.length) {
+   list.innerHTML = '<div class="loading">No conversations yet.</div>';
+   return;
   }
 
-  saveHistory();
-  renderHistory();
-}
+  data.conversations.forEach(c => {
+   const item = document.createElement("div");
+   item.className = "chat-item" +
+    (Number(c.id) === Number(currentConversation) ? " active" : "");
 
-function openChat(id){
-  if(busy) return;
+   const title = document.createElement("span");
+   title.className = "chat-title";
+   title.textContent = c.title || "New Chat";
+   title.onclick = () => openConversation(c.id);
 
-  const chat = conversations.find(c=>c.id === id);
-  if(!chat) return;
+   const del = document.createElement("button");
+   del.className = "delete-chat";
+   del.textContent = "×";
+   del.title = "Delete conversation";
+   del.onclick = async e => {
+    e.stopPropagation();
+    if (!confirm("Delete this conversation permanently?")) return;
+    try {
+     await api("/conversations/" + c.id, {method:"DELETE"});
+     if (Number(currentConversation) === Number(c.id)) newChat();
+     await loadConversations();
+     toast("Conversation deleted.");
+    } catch (err) { toast(err.message); }
+   };
 
-  currentChatId = id;
-  welcome.style.display = "none";
-
-  chatArea.replaceChildren();
-
-  chat.messages.forEach(message=>{
-    renderMessage(message);
+   item.append(title, del);
+   list.appendChild(item);
   });
-
-  renderHistory();
-  document.getElementById("sidebar").classList.remove("open");
+ } catch (err) { toast(err.message); }
 }
 
-function escapeHTML(str){
-  return String(str).replace(/[&<>"']/g,ch=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[ch]);
-}
+function addTurn(userText, answers = [], error = false) {
+ $("welcome").classList.add("hidden");
+ const turn = document.createElement("div");
+ turn.className = "turn";
 
-function formatAnswer(text){
-  let safe = escapeHTML(text);
+ const user = document.createElement("div");
+ user.className = "user-msg";
+ user.textContent = userText;
+ turn.appendChild(user);
 
-  safe = safe.replace(/`([^`]+)`/g,
-    "<code>$1</code>");
+ answers.forEach(a => {
+  const box = document.createElement("div");
+  box.className = "answer" + (a.error ? " error" : "");
 
-  safe = safe.replace(/\*\*(.*?)\*\*/g,
-    "<strong>$1</strong>");
-
-  safe = safe.replace(/^### (.*)$/gm,
-    "<strong>$1</strong>");
-
-  safe = safe.replace(/^## (.*)$/gm,
-    "<strong>$1</strong>");
-
-  return safe;
-}
-
-function addAnswer(title,content,isError=false){
-  const card = document.createElement("div");
-  card.className = "answer";
-
-  const head = document.createElement("div");
-  head.className = "answer-head";
-
-  const heading = document.createElement("span");
-  heading.className = "answer-title";
-  heading.textContent = title;
-
-  const copy = document.createElement("button");
-  copy.className = "copy-btn";
-  copy.textContent = "Copy";
-
-  copy.addEventListener("click",async()=>{
-    try{
-      await navigator.clipboard.writeText(content);
-      copy.textContent = "Copied!";
-      setTimeout(()=>copy.textContent="Copy",1500);
-    }catch(e){
-      copy.textContent = "Copy failed";
-    }
-  });
-
-  head.append(heading,copy);
+  const label = document.createElement("div");
+  label.className = "answer-label";
+  label.textContent = a.label;
 
   const body = document.createElement("div");
-  body.className = "answer-content" +
-    (isError ? " error" : "");
+  body.textContent = a.text;
 
-  body.innerHTML = formatAnswer(content);
+  box.append(label, body);
+  turn.appendChild(box);
+ });
 
-  card.append(head,body);
-  return card;
+ $("messages").appendChild(turn);
+ $("content").scrollTop = $("content").scrollHeight;
+ return turn;
 }
 
-function renderMessage(message){
-  const group = document.createElement("div");
-  group.className = "message-group";
+function resultAnswers(data) {
+ if (data.mode === "compare") {
+  const arr = [];
+  if (data.gemini?.success) {
+   arr.push({label:"GEMINI",text:data.gemini.reply});
+  } else {
+   arr.push({label:"GEMINI · ERROR",text:data.gemini?.error || "No response",error:true});
+  }
+  if (data.openai?.success) {
+   arr.push({label:"CHATGPT",text:data.openai.reply});
+  } else {
+   arr.push({label:"CHATGPT · ERROR",text:data.openai?.error || "No response",error:true});
+  }
+  return arr;
+ }
 
-  const q = document.createElement("div");
-  q.className = "question";
-  q.textContent = message.question;
+ if (data.mode === "combined") {
+  return [{label:"DUALMIND · COMBINED ANSWER",text:data.reply || "No response"}];
+ }
 
-  group.appendChild(q);
+ return [{
+  label:data.provider === "openai" ? "CHATGPT" : "GEMINI",
+  text:data.reply || "No response"
+ }];
+}
 
-  message.answers.forEach(answer=>{
-    group.appendChild(
-      addAnswer(answer.title,answer.content,answer.error)
-    );
+async function sendMessage() {
+ const input = $("messageInput");
+ const message = input.value.trim();
+ if (!message || sending) return;
+
+ sending = true;
+ $("sendBtn").disabled = true;
+ input.value = "";
+ input.style.height = "44px";
+
+ const turn = addTurn(message, [{label:"DUALMIND AI",text:"Thinking..."}]);
+
+ try {
+  const body = {message, provider:currentMode};
+  if (currentConversation) body.conversation_id = currentConversation;
+
+  const data = await api("/", {
+   method:"POST", body:JSON.stringify(body)
   });
 
-  chatArea.appendChild(group);
+  currentConversation = data.conversation_id;
+  turn.remove();
+  addTurn(message, resultAnswers(data));
+
+  if (data.saved_memory) toast("Memory saved.");
+  await loadConversations();
+ } catch (err) {
+  turn.remove();
+  addTurn(message, [{label:"ERROR",text:err.message,error:true}]);
+ } finally {
+  sending = false;
+  $("sendBtn").disabled = false;
+  input.focus();
+ }
 }
 
-function createChat(){
-  const chat = {
-    id:makeId(),
-    title:"New Chat",
-    messages:[]
-  };
-
-  conversations.push(chat);
-  currentChatId = chat.id;
-  return chat;
-}
-
-// API CONNECTION - ORIGINAL FORMAT PRESERVED
-
-async function callAI(message,provider){
-
-  const controller = new AbortController();
-
-  const timeout = setTimeout(
-    ()=>controller.abort(),
-    120000
-  );
-
-  try{
-    const response = await fetch(API_URL,{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({
-        message:message,
-        provider:provider
-      }),
-      signal:controller.signal
-    });
-
-    const data = await response.json();
-
-    if(!response.ok || !data.success){
-      throw new Error(
-        data.details ||
-        data.error ||
-        "API request failed"
-      );
-    }
-
-    if(!data.reply){
-      throw new Error("Empty AI response");
-    }
-
-    return data.reply;
-
-  }catch(error){
-    if(error.name === "AbortError"){
-      throw new Error("Request timed out. Please try again.");
-    }
-    throw error;
-  }finally{
-    clearTimeout(timeout);
-  }
-}
-
-async function getProviderResults(q){
-  return await Promise.allSettled([
-    callAI(q,"gemini"),
-    callAI(q,"openai")
-  ]);
-}
-
-async function sendMessage(){
-
-  if(busy) return;
-
-  const q = questionInput.value.trim();
-
-  if(!q){
-    alert("Please enter your question.");
-    return;
-  }
-
-  busy = true;
-  sendBtn.disabled = true;
-  sendBtn.textContent = "Thinking...";
-  questionInput.disabled = true;
-
-  welcome.style.display = "none";
-
-  let chat = conversations.find(c=>c.id === currentChatId);
-
-  if(!chat) chat = createChat();
-
-  if(!chat.messages.length){
-    chat.title = q.slice(0,45);
-  }
-
-  questionInput.value = "";
-
-  const group = document.createElement("div");
-  group.className = "message-group";
-
-  const userMessage = document.createElement("div");
-  userMessage.className = "question";
-  userMessage.textContent = q;
-
-  group.appendChild(userMessage);
-
-  const loading = document.createElement("div");
-  loading.className = "empty";
-  loading.textContent = "AI is thinking...";
-  group.appendChild(loading);
-
-  chatArea.appendChild(group);
-
-  const answers = [];
-
-  function addResult(title,content,error=false){
-    answers.push({
-      title,
-      content,
-      error
-    });
-
-    group.appendChild(
-      addAnswer(title,content,error)
-    );
-  }
-
-  try{
-
-    if(selectedMode === "Gemini"){
-
-      statusBox.textContent = "✨ Gemini is thinking...";
-
-      const answer = await callAI(q,"gemini");
-      loading.remove();
-
-      addResult("✨ Gemini",answer);
-    }
-
-    else if(selectedMode === "ChatGPT"){
-
-      statusBox.textContent = "◉ ChatGPT is thinking...";
-
-      const answer = await callAI(q,"openai");
-      loading.remove();
-
-      addResult("◉ ChatGPT",answer);
-    }
-
-    else if(selectedMode === "Both"){
-
-      statusBox.textContent = "⇄ Both AI are thinking...";
-
-      const responses = await getProviderResults(q);
-      loading.remove();
-
-      if(responses[0].status === "fulfilled"){
-        addResult("✨ Gemini",responses[0].value);
-      }else{
-        addResult("✨ Gemini Error",
-          responses[0].reason.message,true);
-      }
-
-      if(responses[1].status === "fulfilled"){
-        addResult("◉ ChatGPT",responses[1].value);
-      }else{
-        addResult("◉ ChatGPT Error",
-          responses[1].reason.message,true);
-      }
-
-      if(responses.every(r=>r.status==="rejected")){
-        throw new Error("Both AI providers failed.");
-      }
-    }
-
-    else if(selectedMode === "Combined"){
-
-      statusBox.textContent =
-        "✦ Both AI are analyzing your question...";
-
-      const responses = await getProviderResults(q);
-
-      if(responses.every(r=>r.status==="rejected")){
-        throw new Error("Both AI providers failed.");
-      }
-
-      const geminiAnswer =
-        responses[0].status === "fulfilled"
-        ? responses[0].value
-        : "Gemini unavailable: " +
-          responses[0].reason.message;
-
-      const openaiAnswer =
-        responses[1].status === "fulfilled"
-        ? responses[1].value
-        : "OpenAI unavailable: " +
-          responses[1].reason.message;
-
-      statusBox.textContent =
-        "✦ Creating unified answer...";
-
-      const combinedPrompt = `
-You are DualMind AI.
-
-Original user question:
-${q}
-
-Gemini answer:
-${geminiAnswer}
-
-OpenAI answer:
-${openaiAnswer}
-
-Your task:
-1. Analyze both AI answers.
-2. Identify accurate and useful information.
-3. Correct contradictions where possible.
-4. Combine the strongest information.
-5. Do not invent facts.
-6. Explain uncertainty clearly.
-7. Provide one clear and well-organized final answer.
-
-Respond in the same language as the user's original question.
-`;
-
-      const finalAnswer = await callAI(
-        combinedPrompt,
-        "openai"
-      );
-
-      loading.remove();
-      addResult("✦ DualMind Combined Answer",finalAnswer);
-    }
-
-    chat.messages.push({
-      question:q,
-      answers:answers,
-      mode:selectedMode
-    });
-
-    saveHistory();
-    renderHistory();
-
-    statusBox.textContent =
-      "✓ Response received successfully";
-
-  }catch(error){
-
-    loading.remove();
-
-    if(!answers.length){
-      addResult("⚠ Error",error.message,true);
-    }
-
-    if(answers.length){
-      answers.push({
-        title:"⚠ Error",
-        content:error.message,
-        error:true
-      });
-      group.appendChild(
-        addAnswer("⚠ Error",error.message,true)
-      );
-    }
-
-    chat.messages.push({
-      question:q,
-      answers:answers,
-      mode:selectedMode
-    });
-
-    saveHistory();
-    renderHistory();
-
-    statusBox.textContent = "⚠ Connection Error";
-
-  }finally{
-
-    busy = false;
-    sendBtn.disabled = false;
-    sendBtn.textContent = "Send ↑";
-    questionInput.disabled = false;
-    questionInput.focus();
-
-  }
-}
-
-questionInput.addEventListener("keydown",e=>{
-  if(e.key === "Enter" && e.ctrlKey){
-    e.preventDefault();
-    sendMessage();
-  }
+$("sendBtn").onclick = sendMessage;
+$("messageInput").addEventListener("keydown", e => {
+ if (e.key === "Enter" && !e.shiftKey) {
+  e.preventDefault();
+  sendMessage();
+ }
+});
+$("messageInput").addEventListener("input", e => {
+ e.target.style.height = "44px";
+ e.target.style.height = Math.min(e.target.scrollHeight,180) + "px";
 });
 
-renderHistory();
-selectMode("Gemini");
+document.querySelectorAll(".mode-btn").forEach(btn => {
+ btn.onclick = () => {
+  currentMode = btn.dataset.mode;
+  document.querySelectorAll(".mode-btn").forEach(b =>
+   b.classList.toggle("active", b === btn)
+  );
+ };
+});
 
+async function openConversation(id) {
+ try {
+  const data = await api("/history?conversation_id=" + encodeURIComponent(id));
+  currentConversation = data.conversation.id;
+  $("messages").innerHTML = "";
+  $("welcome").classList.toggle("hidden", data.messages.length > 0);
+
+  let currentTurn = null;
+  for (const m of data.messages) {
+   if (m.role === "user") {
+    currentTurn = {user:m.content,answers:[]};
+    continue;
+   }
+   if (m.role === "assistant" && currentTurn) {
+    const labels = {
+     gemini:"GEMINI",
+     openai:"CHATGPT",
+     combined:"DUALMIND · COMBINED"
+    };
+    currentTurn.answers.push({
+     label:labels[m.provider] || String(m.provider).toUpperCase(),
+     text:m.content
+    });
+    // Compare mode stores two assistant rows; combined stores three.
+    // Keep them together until the next user message.
+   }
+  }
+
+  // Rebuild turns using user messages as boundaries.
+  $("messages").innerHTML = "";
+  let turn = null;
+  for (const m of data.messages) {
+   if (m.role === "user") {
+    if (turn) addTurn(turn.user, turn.answers);
+    turn = {user:m.content,answers:[]};
+   } else if (m.role === "assistant" && turn) {
+    const labels = {gemini:"GEMINI",openai:"CHATGPT",combined:"DUALMIND · COMBINED"};
+    turn.answers.push({
+     label:labels[m.provider] || String(m.provider).toUpperCase(),
+     text:m.content
+    });
+   }
+  }
+  if (turn) addTurn(turn.user,turn.answers);
+
+  $("welcome").classList.toggle("hidden", data.messages.length > 0);
+  showChat();
+  await loadConversations();
+ } catch (err) { toast(err.message); }
+}
+
+async function loadMemories() {
+ const list = $("memoryList");
+ list.innerHTML = '<div class="loading">Loading memories...</div>';
+
+ try {
+  const q = $("memorySearch").value.trim();
+  const category = $("memoryFilter").value;
+  const params = new URLSearchParams();
+  if (q) params.set("q",q);
+  if (category) params.set("category",category);
+
+  const data = await api("/memories?" + params.toString());
+  list.innerHTML = "";
+
+  if (!data.memories?.length) {
+   list.innerHTML = '<div class="loading">No memories found.</div>';
+   return;
+  }
+
+  data.memories.forEach(m => {
+   const card = document.createElement("div");
+   card.className = "card";
+
+   const title = document.createElement("strong");
+   title.textContent = m.title;
+
+   const meta = document.createElement("div");
+   meta.className = "memory-meta";
+   meta.textContent = (m.category || "personal").toUpperCase() +
+    " · Importance " + m.importance;
+
+   const content = document.createElement("div");
+   content.className = "memory-content";
+   content.textContent = m.content;
+
+   const actions = document.createElement("div");
+   actions.className = "memory-actions";
+
+   const edit = document.createElement("button");
+   edit.className = "secondary";
+   edit.textContent = "Edit";
+   edit.onclick = () => editMemory(m);
+
+   const del = document.createElement("button");
+   del.className = "secondary danger";
+   del.textContent = "Delete";
+   del.onclick = async () => {
+    if (!confirm("Delete this memory?")) return;
+    try {
+     await api("/memories/" + m.id,{method:"DELETE"});
+     await loadMemories();
+     toast("Memory deleted.");
+    } catch (err) { toast(err.message); }
+   };
+
+   actions.append(edit,del);
+   card.append(title,meta,content,actions);
+   list.appendChild(card);
+  });
+ } catch (err) {
+  list.innerHTML = '<div class="loading">Unable to load memories.</div>';
+  toast(err.message);
+ }
+}
+
+function editMemory(m) {
+ editingMemoryId = m.id;
+ $("memoryFormTitle").textContent = "Edit Memory";
+ $("memoryCategory").value = m.category;
+ $("memoryTitle").value = m.title;
+ $("memoryContent").value = m.content;
+ $("memoryImportance").value = String(m.importance || 3);
+ $("memorySaveBtn").textContent = "Update Memory";
+ $("cancelEditBtn").classList.remove("hidden");
+ $("memoryFormTitle").scrollIntoView({behavior:"smooth"});
+}
+
+function resetMemoryForm() {
+ editingMemoryId = null;
+ $("memoryForm").reset();
+ $("memoryFormTitle").textContent = "Add a Memory";
+ $("memorySaveBtn").textContent = "Save Memory";
+ $("cancelEditBtn").classList.add("hidden");
+}
+$("cancelEditBtn").onclick = resetMemoryForm;
+
+$("memoryForm").addEventListener("submit", async e => {
+ e.preventDefault();
+
+ const body = {
+  category:$("memoryCategory").value,
+  title:$("memoryTitle").value.trim(),
+  content:$("memoryContent").value.trim(),
+  importance:Number($("memoryImportance").value),
+  source:"manual"
+ };
+
+ try {
+  if (editingMemoryId) {
+   // Backend PUT updates category, title and content.
+   await api("/memories/" + editingMemoryId,{
+    method:"PUT",body:JSON.stringify(body)
+   });
+   toast("Memory updated.");
+  } else {
+   await api("/memories",{
+    method:"POST",body:JSON.stringify(body)
+   });
+   toast("Memory saved.");
+  }
+  resetMemoryForm();
+  await loadMemories();
+ } catch (err) { toast(err.message); }
+});
+
+$("memorySearch").addEventListener("input", () => {
+ clearTimeout(loadMemories.timer);
+ loadMemories.timer = setTimeout(loadMemories,350);
+});
+$("memoryFilter").onchange = loadMemories;
+
+$("exportBtn").onclick = async () => {
+ try {
+  const data = await api("/memories/export");
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "dualmind-memories.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  toast("Memory export downloaded.");
+ } catch (err) { toast(err.message); }
+};
+
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = async e => {
+ const file = e.target.files[0];
+ if (!file) return;
+ try {
+  const parsed = JSON.parse(await file.text());
+  const memories = Array.isArray(parsed) ? parsed : parsed.memories;
+  if (!Array.isArray(memories)) throw new Error("Invalid memory JSON file.");
+  if (memories.length > 500) throw new Error("Maximum 500 memories per import.");
+
+  const data = await api("/memories/import",{
+   method:"POST",body:JSON.stringify({memories})
+  });
+  toast("Imported " + data.imported + " memories.");
+  await loadMemories();
+ } catch (err) { toast(err.message); }
+ e.target.value = "";
+};
+
+checkAPI();
+validateSession();
 </script>
 </body>
 </html>
