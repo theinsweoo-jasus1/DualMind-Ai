@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101522">
-<title>DualMind AI v4.3</title>
+<title>DualMind AI v4.4</title>
 <style>
 :root {
   --bg:#0b1020; --panel:#121a2b; --panel2:#182238;
@@ -123,6 +123,96 @@ border-radius:10px;z-index:20;font-size:13px;max-width:90%}
  .welcome h1{font-size:27px}
  .user-msg{max-width:94%}
 }
+/* v4.4 visual refresh — presentation only; application logic and IDs remain unchanged */
+:root{
+ --bg:#080d19;--panel:#101a2d;--panel2:#17243b;--line:rgba(151,174,220,.16);
+ --text:#f2f6ff;--muted:#9aa9c4;--blue:#6d9cff;--purple:#aa83ff;--green:#42d6a2;--red:#ff7188;
+ --surface:rgba(17,27,46,.88);--shadow:0 18px 55px rgba(0,0,0,.28)
+}
+html{background:var(--bg);color-scheme:dark}
+body{background:radial-gradient(ellipse at 15% -10%,rgba(80,112,202,.19),transparent 42%),radial-gradient(ellipse at 100% 90%,rgba(128,79,205,.10),transparent 38%),var(--bg);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:.01em}
+button,input,textarea,select{transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid rgba(109,156,255,.8);outline-offset:2px}
+.app{background:transparent}
+.sidebar{width:286px;padding:22px 17px 16px;background:rgba(9,15,29,.92);border-right:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.brand{font-size:23px;letter-spacing:-.8px;margin:3px 0 25px;display:flex;align-items:center;gap:7px}
+.brand span{background:linear-gradient(110deg,#78a7ff,#b18aff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.side-btn{position:relative;display:flex;align-items:center;gap:10px;min-height:43px;margin-bottom:7px;padding:11px 13px;border-radius:12px;background:transparent;border:1px solid transparent;color:#b9c7df;font-size:13px;font-weight:550}
+.side-btn:hover{background:rgba(105,143,215,.10);border-color:rgba(123,160,230,.17);color:#fff;transform:translateX(2px)}
+#newChatBtn{background:linear-gradient(110deg,rgba(93,139,255,.23),rgba(156,117,255,.17));border-color:rgba(126,157,255,.28);color:#f2f5ff;font-weight:700;margin-bottom:14px}
+#newChatBtn:hover{background:linear-gradient(110deg,rgba(93,139,255,.34),rgba(156,117,255,.25))}
+.side-heading{font-size:10px;letter-spacing:1.7px;color:#7485a5;margin:19px 10px 9px}
+.chat-list{padding:3px 2px 12px;scrollbar-width:thin;scrollbar-color:#344664 transparent}
+.chat-item{padding:10px 11px;border:1px solid transparent;border-radius:10px;font-size:12px;color:#91a2c0}
+.chat-item:hover,.chat-item.active{background:rgba(111,145,210,.12);border-color:rgba(130,164,226,.12);color:#f4f7ff}
+.delete-chat{border-radius:7px}.delete-chat:hover{background:rgba(255,113,136,.12)}
+.user-area{padding:15px 4px 2px;border-color:var(--line)}
+.user-name{font-weight:650;color:#e6edff}.status{font-size:11px;margin-top:4px;color:var(--green)}
+.small-btn{border-radius:9px;padding:8px 11px;color:#b8c5dd;background:rgba(255,255,255,.025)}
+.small-btn:hover{border-color:rgba(255,113,136,.45);color:#ff9aaa;background:rgba(255,113,136,.08)}
+.main{background:transparent}
+.topbar{height:70px;padding:0 clamp(16px,3vw,34px);border-bottom:1px solid var(--line);background:rgba(8,13,25,.48);backdrop-filter:blur(16px)}
+.top-title{font-size:14px;letter-spacing:.2px}.status{font-weight:600}
+.content{padding:clamp(16px,3vw,34px);scrollbar-width:thin;scrollbar-color:#344664 transparent}
+.welcome{max-width:740px;margin:clamp(50px,12vh,125px) auto;text-align:center;padding:34px 24px;position:relative}
+.welcome:before{content:"✦";display:grid;place-items:center;width:62px;height:62px;margin:0 auto 22px;border-radius:20px;font-size:27px;color:#dce7ff;background:linear-gradient(145deg,rgba(100,151,255,.24),rgba(166,125,255,.22));border:1px solid rgba(151,177,255,.25);box-shadow:0 12px 45px rgba(84,118,211,.18)}
+.welcome h1{font-size:clamp(29px,4vw,43px);letter-spacing:-1.6px;line-height:1.12;margin:0 0 14px;background:linear-gradient(100deg,#f5f7ff 20%,#a9c5ff 58%,#c7a9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p{max-width:520px;margin:auto;color:#9eacc7;font-size:14px;line-height:1.8}
+.chat-area{max-width:940px;padding-bottom:14px}.turn{margin-bottom:30px;animation:riseIn .24s ease both}
+.user-msg{background:linear-gradient(135deg,#263d68,#30365f);border:1px solid rgba(148,174,244,.18);border-radius:18px 18px 5px 18px;padding:14px 17px;max-width:min(84%,760px);box-shadow:0 9px 26px rgba(0,0,0,.13);line-height:1.65}
+.answer{margin-top:12px;padding:19px 20px;background:linear-gradient(145deg,rgba(19,30,51,.96),rgba(15,24,42,.96));border:1px solid rgba(145,169,214,.15);border-radius:5px 17px 17px 17px;box-shadow:0 12px 30px rgba(0,0,0,.12);line-height:1.75}
+.answer-label{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#91b3ff;margin-bottom:10px}
+.composer-wrap{padding:13px clamp(12px,3vw,28px) 17px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(8,13,25,.70),rgba(8,13,25,.96));backdrop-filter:blur(18px)}
+.modes{max-width:940px;margin-bottom:11px;gap:7px}
+.mode-btn{padding:8px 14px;border-radius:999px;background:rgba(21,32,53,.8);border-color:rgba(143,165,209,.15);font-size:11px;font-weight:650;color:#aebbd3}
+.mode-btn.active{background:linear-gradient(110deg,rgba(93,139,255,.28),rgba(157,119,255,.23));border-color:rgba(132,164,255,.48);color:#fff;box-shadow:0 4px 18px rgba(87,119,207,.12)}
+.remember-row{max-width:940px;color:#c8d4ec}.remember-help{color:#8292b0}
+.composer{max-width:940px;gap:8px;padding:8px 9px 8px 14px;background:rgba(18,29,49,.96);border:1px solid rgba(143,168,221,.24);border-radius:18px;box-shadow:0 12px 36px rgba(0,0,0,.22)}
+.composer:focus-within{border-color:rgba(116,157,255,.65);box-shadow:0 0 0 3px rgba(100,145,255,.10),0 14px 40px rgba(0,0,0,.25)}
+.composer textarea{font-size:14px;line-height:1.55;color:#f2f6ff;padding:12px 8px}.composer textarea::placeholder{color:#7182a2}
+.send-btn,.primary{background:linear-gradient(120deg,#5f91f5,#806be9);color:white;border:1px solid rgba(255,255,255,.13);border-radius:11px;padding:12px 18px;font-weight:700;box-shadow:0 7px 18px rgba(85,112,219,.2)}
+.send-btn:hover,.primary:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 10px 24px rgba(85,112,219,.28)}
+.send-btn:active,.primary:active{transform:translateY(0)}
+.composer-note{font-size:10px;color:#657694;margin-top:8px}
+.panel,.studio-view{max-width:1000px}.panel h2,.studio-view h2{font-size:23px;letter-spacing:-.6px;margin:4px 0 9px}.panel>p,.studio-view>p{margin:0 0 20px}
+.card{background:linear-gradient(145deg,rgba(19,30,51,.94),rgba(14,23,40,.94));border:1px solid rgba(145,169,214,.15);border-radius:17px;padding:20px;margin-bottom:15px;box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.card h3{font-size:15px;margin:0 0 15px;color:#e9efff}
+.field{gap:8px;margin-bottom:16px}.field label{font-size:11px;font-weight:650;letter-spacing:.4px;color:#9baccb}
+.field input,.field textarea,.field select,.search-input,.studio-input{background:rgba(7,13,25,.68);border:1px solid rgba(140,164,209,.2);border-radius:11px;color:#edf3ff;padding:12px 13px;font-size:13px}
+.field input:focus,.field textarea:focus,.field select:focus,.search-input:focus,.studio-input:focus{border-color:rgba(115,154,255,.65);box-shadow:0 0 0 3px rgba(100,145,255,.09)}
+.field textarea{line-height:1.6}.field input::placeholder,.field textarea::placeholder,.studio-input::placeholder{color:#687b9d}
+.secondary,.action-btn{background:rgba(29,43,68,.72);color:#dce6fb;border:1px solid rgba(143,165,209,.19);border-radius:10px;padding:10px 14px;font-size:12px;font-weight:600}
+.secondary:hover,.action-btn:hover{background:rgba(57,79,119,.55);border-color:rgba(129,164,239,.48);transform:translateY(-1px)}
+.danger{color:var(--red)}
+.memory-meta,.summary-meta{color:#8394b4}.memory-content{font-size:13px;line-height:1.7;color:#d5def1}
+.setting-row{padding:17px 0;border-color:rgba(145,169,214,.12)}.setting-row strong{font-size:13px;color:#e6edff}.setting-row small{font-size:11px;color:#8e9fbd;max-width:560px}
+.switch{accent-color:#7b9eff;cursor:pointer}.summary-card{background:linear-gradient(120deg,rgba(57,91,153,.22),rgba(102,75,157,.18));border:1px solid rgba(133,163,235,.25);border-radius:15px;padding:18px 20px}
+.summary-card h3{color:#b9ceff}.studio-output{background:#080e1b;border:1px solid rgba(143,165,209,.2);border-radius:13px;color:#dce8ff;line-height:1.65;padding:17px}
+.preview-frame{border-radius:13px}.image-preview{border:1px solid var(--line);padding:5px;background:#0a1120}
+.auth-screen{position:relative;isolation:isolate;background:radial-gradient(ellipse at 20% 10%,rgba(79,119,218,.30),transparent 40%),radial-gradient(ellipse at 85% 85%,rgba(145,87,211,.23),transparent 42%),#080d19}
+.auth-screen:before,.auth-screen:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+.auth-screen:before{width:280px;height:280px;left:8%;bottom:8%;border:1px solid rgba(135,164,235,.12);box-shadow:0 0 100px rgba(94,131,226,.12)}
+.auth-screen:after{width:380px;height:380px;right:5%;top:5%;border:1px solid rgba(169,135,235,.10);box-shadow:0 0 110px rgba(147,102,217,.10)}
+.auth-card{max-width:440px;padding:34px 34px 30px;background:rgba(15,24,42,.86);border:1px solid rgba(153,177,226,.22);border-radius:23px;box-shadow:0 30px 90px rgba(0,0,0,.38);backdrop-filter:blur(24px)}
+.auth-card .brand{font-size:25px;margin:0 0 30px}.auth-card h1{font-size:27px;letter-spacing:-.8px}.auth-card p{font-size:13px;margin:9px 0 0}.auth-tabs{gap:9px;margin:22px 0}.auth-tabs button{min-height:40px}.auth-tabs button:focus,.auth-tabs button:hover{border-color:rgba(125,160,240,.5)}
+.auth-card .field{margin-bottom:17px}.auth-card .field input{height:46px}.auth-card .notice{border-top:1px solid var(--line);padding-top:14px;margin-top:18px;font-size:11px}
+.toast{background:rgba(31,48,77,.96);border:1px solid rgba(144,174,238,.3);border-radius:12px;box-shadow:var(--shadow);backdrop-filter:blur(15px);padding:12px 18px}
+.loading{color:#91a3c3;padding:14px}
+.usage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.usage-grid .card{margin:0}
+#chatList::-webkit-scrollbar,.content::-webkit-scrollbar{width:6px}#chatList::-webkit-scrollbar-thumb,.content::-webkit-scrollbar-thumb{background:#344665;border-radius:10px}
+@keyframes riseIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.sidebar{width:260px}.content{padding:18px}.welcome{margin:8vh auto}}
+@media(max-width:760px){
+ .sidebar{width:280px;left:-290px;padding:18px 15px;background:rgba(8,14,27,.98);box-shadow:18px 0 50px rgba(0,0,0,.45)}.sidebar.open{left:0}
+ .topbar{height:60px;padding:0 14px}.content{padding:15px 12px 20px}.welcome{margin:7vh auto;padding:25px 12px}.welcome h1{font-size:30px}.welcome p{font-size:13px}
+ .composer-wrap{padding:10px 10px 12px}.modes{gap:6px}.mode-btn{padding:8px 11px;font-size:10px}.composer{border-radius:15px;padding:7px 7px 7px 10px}.composer textarea{font-size:13px;min-height:42px}.send-btn{padding:11px 13px;font-size:12px}
+ .remember-row{font-size:11px}.remember-help{font-size:10px}.user-msg{max-width:96%;padding:12px 14px}.answer{padding:15px;border-radius:5px 14px 14px 14px}
+ .card{padding:16px;border-radius:14px}.panel h2,.studio-view h2{font-size:20px}.auth-card{padding:27px 22px;border-radius:20px}
+ .setting-row{align-items:flex-start}.setting-row small{max-width:100%}.setting-row select{max-width:125px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -168,6 +258,7 @@ border-radius:10px;z-index:20;font-size:13px;max-width:90%}
   <button class="side-btn" id="chatNav">▤ Chat</button>
   <button class="side-btn" id="memoryNav">✧ My Memory</button>
   <button class="side-btn" id="settingsNav">⚙ Memory Settings</button>
+  <button class="side-btn" id="usageNav">▤ Usage Dashboard</button>
   <div class="side-heading">Studios</div>
   <button class="side-btn studio-nav" id="codeNav">⌘ Code Studio</button>
   <button class="side-btn studio-nav" id="fileNav">▧ File Studio</button>
@@ -196,6 +287,12 @@ border-radius:10px;z-index:20;font-size:13px;max-width:90%}
 
   <section class="content" id="content">
    <div id="chatView">
+    <div class="chat-tools" id="chatTools">
+     <button id="renameChatBtn" disabled>✎ Rename</button>
+     <button id="pinChatBtn" disabled>☆ Pin</button>
+     <button id="exportChatBtn" disabled>⇩ Export Chat</button>
+     <button id="regenerateBtn" disabled>↻ Regenerate Last Answer</button>
+    </div>
     <div class="welcome" id="welcome">
      <h1>Think with two minds.</h1>
      <p>Welcome to DualMind AI. Choose an AI mode and start a conversation.</p>
@@ -256,12 +353,19 @@ border-radius:10px;z-index:20;font-size:13px;max-width:90%}
     </div>
     <div id="memoryList"><div class="loading">Loading memories...</div></div>
    </div>
+   <div id="usageView" class="panel hidden">
+    <h2>▤ Usage Dashboard</h2>
+    <p class="muted">Track requests made through your connected AI providers. Character counts are estimates, not provider token billing.</p>
+    <div class="usage-grid" id="usageStats"><div class="loading">Loading usage...</div></div>
+    <div class="card" style="margin-top:14px"><h3>Requests by AI Mode</h3><div id="usageProviders" class="muted">Loading...</div><button class="secondary" id="reloadUsageBtn">Reload Usage</button></div>
+   </div>
    <div id="settingsView" class="panel hidden">
     <h2>⚙ Memory Settings</h2>
     <p class="muted">Control how DualMind AI stores and uses long-term memory and conversation summaries.</p>
     <div class="card">
      <div class="setting-row"><div><strong>Smart Memory</strong><small>Allow AI to identify and save useful long-term information from conversations.</small></div><input class="switch" type="checkbox" id="smartMemorySetting"></div>
      <div class="setting-row"><div><strong>Auto Summary</strong><small>Automatically summarize long conversations to help preserve context.</small></div><input class="switch" type="checkbox" id="autoSummarySetting"></div>
+     <div class="setting-row"><div><strong>Preferred AI Mode</strong><small>Mode selected automatically when you open DualMind AI.</small></div><select id="preferredModeSetting" class="studio-input" style="max-width:160px"><option value="gemini">Gemini</option><option value="openai">ChatGPT</option><option value="compare">Compare</option><option value="combined">Combined</option></select></div>
      <div class="setting-row"><div><strong>Memory Consent</strong><small>Allow DualMind AI to retrieve and automatically save memories. Turning this off disables both actions.</small></div><input class="switch" type="checkbox" id="memoryConsentSetting"></div>
      <div class="studio-toolbar"><button class="primary" id="saveSettingsBtn">Save Settings</button><button class="secondary" id="reloadSettingsBtn">Reload</button></div>
      <p class="muted" id="settingsStatus">Loading settings...</p>
@@ -320,11 +424,13 @@ const TOKEN_KEY = "dualmind_v4_token";
 let token = localStorage.getItem(TOKEN_KEY) || "";
 let currentUser = null;
 let currentConversation = null;
-let currentMode = "gemini";
+let currentMode = localStorage.getItem("dualmind_v44_mode") || "gemini";
 let authMode = "login";
 let editingMemoryId = null;
 let sending = false;
 let currentSummary = null;
+let currentPinned = false;
+let lastUserMessage = "";
 
 const $ = id => document.getElementById(id);
 
@@ -349,9 +455,9 @@ async function api(path, options = {}) {
  };
  if (token) headers.Authorization = "Bearer " + token;
 
- const response = await fetch(API_URL + path, {
-  ...options, headers
- });
+ let response;
+ try { response = await fetch(API_URL + path, { ...options, headers }); }
+ catch { throw new Error("Cannot connect to DualMind AI API. Check internet or Worker status."); }
 
  let data = {};
  try { data = await response.json(); } catch {}
@@ -456,7 +562,7 @@ async function validateSession() {
 function logout(showMessage = true) {
  token = "";
  currentUser = null;
- currentConversation = null;
+ currentConversation = null; currentPinned = false; lastUserMessage = "";
  localStorage.removeItem(TOKEN_KEY);
  $("messages").innerHTML = "";
  $("chatList").innerHTML = "";
@@ -466,16 +572,17 @@ function logout(showMessage = true) {
 $("logoutBtn").onclick = () => logout();
 
 function showChat() {
- ["codeView","fileView","imageView","settingsView"].forEach(id => $(id).classList.add("hidden"));
+ ["codeView","fileView","imageView","settingsView","usageView"].forEach(id => $(id).classList.add("hidden"));
  $("chatView").classList.remove("hidden");
  $("memoryView").classList.add("hidden");
  $("composerWrap").classList.remove("hidden");
  $("pageTitle").textContent = currentConversation ? "Chat" : "New Chat";
+ updateChatTools();
  $("sidebar").classList.remove("open");
 }
 
 function showMemory() {
- ["codeView","fileView","imageView","settingsView"].forEach(id => $(id).classList.add("hidden"));
+ ["codeView","fileView","imageView","settingsView","usageView"].forEach(id => $(id).classList.add("hidden"));
  $("chatView").classList.add("hidden");
  $("memoryView").classList.remove("hidden");
  $("composerWrap").classList.add("hidden");
@@ -487,7 +594,7 @@ function showMemory() {
 $("chatNav").onclick = showChat;
 $("memoryNav").onclick = showMemory;
 function showSettings() {
- ["chatView","memoryView","codeView","fileView","imageView"].forEach(id => $(id).classList.add("hidden"));
+ ["chatView","memoryView","codeView","fileView","imageView","usageView"].forEach(id => $(id).classList.add("hidden"));
  $("settingsView").classList.remove("hidden");
  $("composerWrap").classList.add("hidden");
  $("pageTitle").textContent = "Memory Settings";
@@ -499,7 +606,7 @@ $("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
 
 function newChat() {
  currentConversation = null;
- currentSummary = null;
+ currentSummary = null; currentPinned = false; lastUserMessage = ""; updateChatTools();
  $("messages").innerHTML = "";
  $("welcome").classList.remove("hidden");
  showChat();
@@ -510,44 +617,19 @@ $("newChatBtn").onclick = newChat;
 
 async function loadConversations() {
  try {
-  const data = await api("/conversations");
-  const list = $("chatList");
+  const data = await api("/conversations"), list = $("chatList");
   list.innerHTML = "";
-
-  if (!data.conversations?.length) {
-   list.innerHTML = '<div class="loading">No conversations yet.</div>';
-   return;
-  }
-
+  if (!data.conversations?.length) { list.innerHTML = '<div class="loading">No conversations yet.</div>'; return; }
   data.conversations.forEach(c => {
    const item = document.createElement("div");
-   item.className = "chat-item" +
-    (Number(c.id) === Number(currentConversation) ? " active" : "");
-
-   const title = document.createElement("span");
-   title.className = "chat-title";
-   title.textContent = c.title || "New Chat";
-   title.onclick = () => openConversation(c.id);
-
-   const del = document.createElement("button");
-   del.className = "delete-chat";
-   del.textContent = "×";
-   del.title = "Delete conversation";
-   del.onclick = async e => {
-    e.stopPropagation();
-    if (!confirm("Delete this conversation permanently?")) return;
-    try {
-     await api("/conversations/" + c.id, {method:"DELETE"});
-     if (Number(currentConversation) === Number(c.id)) newChat();
-     await loadConversations();
-     toast("Conversation deleted.");
-    } catch (err) { toast(err.message); }
-   };
-
-   item.append(title, del);
-   list.appendChild(item);
+   item.className = "chat-item" + (Number(c.id) === Number(currentConversation) ? " active" : "") + (c.pinned ? " pinned" : "");
+   const title = document.createElement("span"); title.className="chat-title"; title.textContent=(c.pinned?"★ ":"")+(c.title||"New Chat"); title.onclick=()=>openConversation(c.id);
+   const pin=document.createElement("button"); pin.className="chat-mini"; pin.textContent=c.pinned?"★":"☆"; pin.title=c.pinned?"Unpin":"Pin"; pin.onclick=async e=>{e.stopPropagation();try{await api("/conversations/"+c.id+"/pin",{method:"POST",body:JSON.stringify({pinned:!c.pinned})});await loadConversations();}catch(err){toast(err.message);}};
+   const rename=document.createElement("button"); rename.className="chat-mini"; rename.textContent="✎"; rename.title="Rename"; rename.onclick=async e=>{e.stopPropagation();const t=prompt("New conversation title:",c.title||"");if(!t||!t.trim())return;try{await api("/conversations/"+c.id,{method:"PUT",body:JSON.stringify({title:t.trim()})});await loadConversations();}catch(err){toast(err.message);}};
+   const del=document.createElement("button"); del.className="delete-chat"; del.textContent="×"; del.title="Delete conversation"; del.onclick=async e=>{e.stopPropagation();if(!confirm("Delete this conversation permanently?"))return;try{await api("/conversations/"+c.id,{method:"DELETE"});if(Number(currentConversation)===Number(c.id))newChat();await loadConversations();toast("Conversation deleted.");}catch(err){toast(err.message);}};
+   item.append(title,pin,rename,del); list.appendChild(item);
   });
- } catch (err) { toast(err.message); }
+ } catch(err) { toast(err.message); }
 }
 
 function addTurn(userText, answers = [], error = false) {
@@ -570,8 +652,9 @@ function addTurn(userText, answers = [], error = false) {
 
   const body = document.createElement("div");
   body.textContent = a.text;
-
-  box.append(label, body);
+  const copy = document.createElement("button"); copy.className="chat-mini"; copy.textContent="Copy"; copy.style.marginTop="10px";
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(a.text);toast("Answer copied.");}catch{toast("Clipboard permission unavailable.");}};
+  box.append(label, body, copy);
   turn.appendChild(box);
  });
 
@@ -616,7 +699,9 @@ async function sendMessage() {
  input.value = "";
  input.style.height = "44px";
 
+ const previousLastUserMessage = lastUserMessage;
  const turn = addTurn(message, [{label:"DUALMIND AI",text:"Thinking..."}]);
+ lastUserMessage = message;
 
  try {
   const rememberThisMessage = $("rememberMessage").checked;
@@ -630,6 +715,7 @@ async function sendMessage() {
   });
 
   currentConversation = data.conversation_id;
+  updateChatTools();
   turn.remove();
   addTurn(message, resultAnswers(data));
 
@@ -640,8 +726,10 @@ async function sendMessage() {
   if (notices.length) toast("DualMind: " + notices.join(" · ") + ".");
   await loadConversations();
  } catch (err) {
+  lastUserMessage = previousLastUserMessage;
   turn.remove();
   addTurn(message, [{label:"ERROR",text:err.message,error:true}]);
+  updateChatTools();
  } finally {
   sending = false;
   $("sendBtn").disabled = false;
@@ -662,6 +750,7 @@ $("messageInput").addEventListener("input", e => {
 });
 
 document.querySelectorAll(".mode-btn").forEach(btn => {
+ btn.classList.toggle("active", btn.dataset.mode === currentMode);
  btn.onclick = () => {
   currentMode = btn.dataset.mode;
   document.querySelectorAll(".mode-btn").forEach(b =>
@@ -692,54 +781,78 @@ async function openConversation(id) {
  try {
   const data = await api("/history?conversation_id=" + encodeURIComponent(id));
   currentConversation = data.conversation.id;
+  lastUserMessage = "";
   $("messages").innerHTML = "";
   renderSummary(data.summary);
-  $("welcome").classList.toggle("hidden", data.messages.length > 0);
-
-  let currentTurn = null;
-  for (const m of data.messages) {
-   if (m.role === "user") {
-    currentTurn = {user:m.content,answers:[]};
-    continue;
-   }
-   if (m.role === "assistant" && currentTurn) {
-    const labels = {
-     gemini:"GEMINI",
-     openai:"CHATGPT",
-     combined:"DUALMIND · COMBINED"
-    };
-    currentTurn.answers.push({
-     label:labels[m.provider] || String(m.provider).toUpperCase(),
-     text:m.content
-    });
-    // Compare mode stores two assistant rows; combined stores three.
-    // Keep them together until the next user message.
-   }
-  }
-
-  // Rebuild turns using user messages as boundaries.
-  $("messages").innerHTML = "";
   let turn = null;
   for (const m of data.messages) {
    if (m.role === "user") {
     if (turn) addTurn(turn.user, turn.answers);
-    turn = {user:m.content,answers:[]};
+    turn = { user:m.content, answers:[] };
+    lastUserMessage = m.content;
    } else if (m.role === "assistant" && turn) {
     const labels = {gemini:"GEMINI",openai:"CHATGPT",combined:"DUALMIND · COMBINED"};
-    turn.answers.push({
-     label:labels[m.provider] || String(m.provider).toUpperCase(),
-     text:m.content
-    });
+    turn.answers.push({label:labels[m.provider] || String(m.provider).toUpperCase(), text:m.content});
    }
   }
-  if (turn) addTurn(turn.user,turn.answers);
+  if (turn) addTurn(turn.user, turn.answers);
   renderSummary(data.summary);
-
   $("welcome").classList.toggle("hidden", data.messages.length > 0);
+  currentPinned = false;
+  const list = await api("/conversations");
+  const found = (list.conversations || []).find(c => Number(c.id) === Number(id));
+  currentPinned = !!found?.pinned;
+  updateChatTools();
   showChat();
   await loadConversations();
  } catch (err) { toast(err.message); }
 }
+
+
+function updateChatTools() {
+ const active = !!currentConversation;
+ ["renameChatBtn","pinChatBtn","exportChatBtn","regenerateBtn"].forEach(id => $(id).disabled = !active);
+ $("pinChatBtn").textContent = currentPinned ? "★ Unpin" : "☆ Pin";
+ $("regenerateBtn").disabled = !active || !lastUserMessage;
+}
+$("renameChatBtn").onclick = async () => {
+ if (!currentConversation) return;
+ const old = document.querySelector(".chat-item.active .chat-title")?.textContent || "";
+ const title = prompt("New conversation title:", old);
+ if (!title || !title.trim()) return;
+ try { await api("/conversations/" + currentConversation, {method:"PUT", body:JSON.stringify({title:title.trim()})}); await loadConversations(); toast("Conversation renamed."); }
+ catch(e) { toast(e.message); }
+};
+$("pinChatBtn").onclick = async () => {
+ if (!currentConversation) return;
+ try { const d = await api("/conversations/" + currentConversation + "/pin", {method:"POST", body:JSON.stringify({pinned:!currentPinned})}); currentPinned = !!d.pinned; updateChatTools(); await loadConversations(); toast(currentPinned ? "Conversation pinned." : "Conversation unpinned."); }
+ catch(e) { toast(e.message); }
+};
+$("exportChatBtn").onclick = async () => {
+ if (!currentConversation) return;
+ try { const d = await api("/conversations/" + currentConversation + "/export"); const blob = new Blob([JSON.stringify(d,null,2)],{type:"application/json"}); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href=u; a.download="dualmind-chat-"+currentConversation+".json"; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000); toast("Chat exported."); }
+ catch(e) { toast(e.message); }
+};
+$("regenerateBtn").onclick = async () => {
+ if (!currentConversation || sending) return;
+ if (!confirm("Regenerate the last AI answer? The previous answer will be replaced.")) return;
+ sending = true; $("regenerateBtn").disabled = true; $("regenerateBtn").textContent = "Working...";
+ try { const d = await api("/regenerate", {method:"POST", body:JSON.stringify({conversation_id:currentConversation,provider:currentMode})}); await openConversation(currentConversation); toast("Last answer regenerated."); }
+ catch(e) { toast(e.message); }
+ finally { sending=false; $("regenerateBtn").textContent="↻ Regenerate Last Answer"; updateChatTools(); }
+};
+async function loadUsage() {
+ $("usageStats").innerHTML = '<div class="loading">Loading usage...</div>';
+ try {
+  const d = await api("/usage"), t = d.usage?.totals || {};
+  const stats = [["Requests",t.requests||0],["Failed",t.failed||0],["Input characters",(t.input_chars||0).toLocaleString()],["Output characters",(t.output_chars||0).toLocaleString()]];
+  $("usageStats").innerHTML = stats.map(x=>'<div class="usage-stat"><strong>'+escapeHTML(x[1])+'</strong><small>'+escapeHTML(x[0])+'</small></div>').join("");
+  const rows = d.usage?.by_provider || [];
+  $("usageProviders").textContent = rows.length ? rows.map(x=>x.provider+": "+x.requests+" requests").join(" · ") : "No usage recorded yet.";
+ } catch(e) { $("usageStats").textContent="Usage data unavailable: "+e.message; }
+}
+$("usageNav").onclick = () => { ["chatView","memoryView","settingsView","codeView","fileView","imageView"].forEach(id=>$(id).classList.add("hidden")); $("usageView").classList.remove("hidden"); $("composerWrap").classList.add("hidden"); $("pageTitle").textContent="Usage Dashboard"; $("sidebar").classList.remove("open"); loadUsage(); };
+$("reloadUsageBtn").onclick = loadUsage;
 
 async function loadSettings() {
  if (!token) return;
@@ -747,6 +860,10 @@ async function loadSettings() {
  try {
   const data = await api("/settings");
   const settings = data.settings || {};
+  currentMode = settings.preferred_mode || currentMode;
+  localStorage.setItem("dualmind_v44_mode", currentMode);
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === currentMode));
+  $("preferredModeSetting").value = currentMode;
   $("smartMemorySetting").checked = settings.smart_memory !== "false";
   $("autoSummarySetting").checked = settings.auto_summary !== "false";
   $("memoryConsentSetting").checked = settings.memory_consent !== "false";
@@ -762,10 +879,13 @@ async function saveSettings() {
  const settings = {
   smart_memory: $("smartMemorySetting").checked ? "true" : "false",
   auto_summary: $("autoSummarySetting").checked ? "true" : "false",
-  memory_consent: $("memoryConsentSetting").checked ? "true" : "false"
+  memory_consent: $("memoryConsentSetting").checked ? "true" : "false",
+  preferred_mode: $("preferredModeSetting").value
  };
  try {
   await api("/settings", {method:"PUT", body:JSON.stringify(settings)});
+  currentMode = settings.preferred_mode; localStorage.setItem("dualmind_v44_mode", currentMode);
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === currentMode));
   $("settingsStatus").textContent = "Settings saved successfully.";
   toast("Memory settings saved.");
  } catch (err) {
@@ -931,9 +1051,9 @@ $("importFile").onchange = async e => {
 };
 
 
-// DualMind AI v4.3 Studio modules
+// DualMind AI v4.4 Studio modules
 let currentImageUrl = "";
-function showStudio(name,title){["chatView","memoryView","settingsView","codeView","fileView","imageView"].forEach(id=>$(id).classList.add("hidden"));$(name+"View").classList.remove("hidden");$("composerWrap").classList.add("hidden");$("pageTitle").textContent=title;$("sidebar").classList.remove("open");}
+function showStudio(name,title){["chatView","memoryView","settingsView","codeView","fileView","imageView","usageView"].forEach(id=>$(id).classList.add("hidden"));$(name+"View").classList.remove("hidden");$("composerWrap").classList.add("hidden");$("pageTitle").textContent=title;$("sidebar").classList.remove("open");}
 $("codeNav").onclick=()=>showStudio("code","Code Studio");
 $("fileNav").onclick=()=>showStudio("file","File Studio");
 $("imageNav").onclick=()=>showStudio("image","Image Studio");
