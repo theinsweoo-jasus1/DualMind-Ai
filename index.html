@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101522">
-<title>DualMind AI</title>
+<title>DualMind AI v4.2</title>
 <style>
 :root {
   --bg:#0b1020; --panel:#121a2b; --panel2:#182238;
@@ -108,7 +108,7 @@ border:1px solid var(--line);border-radius:18px;padding:28px}
 background:#253653;border:1px solid var(--line);padding:11px 17px;
 border-radius:10px;z-index:20;font-size:13px;max-width:90%}
 .loading{color:var(--muted);font-size:13px;padding:12px}
-.mobile-menu{display:none}
+.studio-nav{margin-top:8px}.studio-view{max-width:1000px;margin:0 auto}.studio-input{width:100%;background:#0e1728;color:white;border:1px solid var(--line);border-radius:9px;padding:11px}.studio-output{width:100%;min-height:280px;background:#080e19;color:#e9f0ff;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto}.studio-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.muted{color:var(--muted);font-size:13px;line-height:1.6}.preview-frame{width:100%;height:360px;background:white;border:1px solid var(--line);border-radius:10px}.image-preview{max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#080e19}.mobile-menu{display:none}
 @media(max-width:760px){
  .sidebar{position:fixed;z-index:10;left:-285px;top:0;bottom:0;
  transition:left .2s;box-shadow:10px 0 30px #0008}
@@ -165,6 +165,10 @@ border-radius:10px;z-index:20;font-size:13px;max-width:90%}
   <button class="side-btn" id="newChatBtn">＋ New Chat</button>
   <button class="side-btn" id="chatNav">▤ Chat</button>
   <button class="side-btn" id="memoryNav">✧ My Memory</button>
+  <div class="side-heading">Studios</div>
+  <button class="side-btn studio-nav" id="codeNav">⌘ Code Studio</button>
+  <button class="side-btn studio-nav" id="fileNav">▧ File Studio</button>
+  <button class="side-btn studio-nav" id="imageNav">▣ Image Studio</button>
   <div class="side-heading">Cloud Chat History</div>
   <div id="chatList" class="chat-list">
    <div class="loading">Loading conversations...</div>
@@ -249,6 +253,20 @@ border-radius:10px;z-index:20;font-size:13px;max-width:90%}
     </div>
     <div id="memoryList"><div class="loading">Loading memories...</div></div>
    </div>
+   <div id="codeView" class="studio-view hidden">
+    <h2>⌘ Code Studio</h2><p class="muted">Generate, explain, debug and download code using your selected AI provider.</p>
+    <div class="card"><div class="field"><label>AI Provider</label><select id="codeProvider" class="studio-input"><option value="gemini">Gemini</option><option value="openai">ChatGPT</option><option value="compare">Compare</option><option value="combined">Combined</option></select></div><div class="field"><label>Programming language</label><select id="codeLanguage" class="studio-input"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Python</option><option>PHP</option><option>SQL</option><option>Java</option><option>C++</option><option>C#</option><option>TypeScript</option><option>React</option><option>Other</option></select></div>
+    <div class="field"><label>What should I build or fix?</label><textarea id="codePrompt" class="studio-input" rows="4" placeholder="Create a responsive login page..."></textarea></div>
+    <div class="studio-toolbar"><button class="primary" id="generateCodeBtn">Generate Code</button><button class="secondary" id="explainCodeBtn">Explain Code</button><button class="secondary" id="debugCodeBtn">Debug Code</button></div></div>
+    <div class="studio-toolbar"><input id="codeFilename" class="studio-input" style="max-width:260px" value="generated-code.html"><button class="secondary" id="downloadCodeBtn">Download Code</button><button class="secondary" id="copyCodeBtn">Copy</button><button class="secondary" id="previewCodeBtn">Preview HTML</button></div>
+    <textarea id="codeOutput" class="studio-output" spellcheck="false" placeholder="Generated code will appear here..."></textarea><div id="codePreviewWrap" class="hidden"><h3>Live Preview</h3><iframe id="codePreview" class="preview-frame" sandbox="allow-scripts"></iframe></div>
+   </div>
+   <div id="fileView" class="studio-view hidden"><h2>▧ File Studio</h2><p class="muted">Create downloadable files in your browser.</p><div class="card">
+    <div class="field"><label>Filename</label><input id="fileName" class="studio-input" value="my-document.txt"></div><div class="field"><label>Format</label><select id="fileFormat" class="studio-input"><option value="txt">TXT</option><option value="md">Markdown</option><option value="html">HTML</option><option value="json">JSON</option><option value="csv">CSV</option></select></div>
+    <div class="field"><label>Content</label><textarea id="fileContent" class="studio-input" rows="12" placeholder="Write or paste your document..."></textarea></div><div class="studio-toolbar"><button class="secondary" id="draftFileBtn">Draft with AI</button><button class="primary" id="downloadFileBtn">Download File</button><button class="secondary" id="printFileBtn">Print / Save as PDF</button></div><p class="muted">PDF ကို Print dialog မှ Save as PDF ရွေးပြီး သိမ်းနိုင်ပါတယ်။ DOCX/XLSX/PPTX export ကို နောက်ထပ်အဆင့်မှာ ထည့်နိုင်ပါတယ်။</p></div></div>
+   <div id="imageView" class="studio-view hidden"><h2>▣ Image Studio</h2><p class="muted">Upload, preview and download images. AI image generation requires a configured image provider.</p><div class="card">
+    <div class="field"><label>Image generation prompt</label><textarea id="imagePrompt" class="studio-input" rows="3" placeholder="Describe your image..."></textarea></div><button class="primary" id="imageGenerateBtn">Generate Image</button><p class="muted" id="imageProviderNote">Image generation API is not configured yet. Upload and download are available below.</p>
+    <div class="field"><label>Upload image</label><input type="file" id="imageUpload" accept="image/*" class="studio-input"></div><div id="imageResultWrap" class="hidden"><img id="imageResult" class="image-preview" alt="Image preview"><div class="studio-toolbar"><button class="secondary" id="downloadImageBtn">Download Image</button><button class="secondary" id="clearImageBtn">Clear</button></div></div></div></div>
   </section>
 
   <footer class="composer-wrap" id="composerWrap">
@@ -433,6 +451,7 @@ function logout(showMessage = true) {
 $("logoutBtn").onclick = () => logout();
 
 function showChat() {
+ ["codeView","fileView","imageView"].forEach(id => $(id).classList.add("hidden"));
  $("chatView").classList.remove("hidden");
  $("memoryView").classList.add("hidden");
  $("composerWrap").classList.remove("hidden");
@@ -441,6 +460,7 @@ function showChat() {
 }
 
 function showMemory() {
+ ["codeView","fileView","imageView"].forEach(id => $(id).classList.add("hidden"));
  $("chatView").classList.add("hidden");
  $("memoryView").classList.remove("hidden");
  $("composerWrap").classList.add("hidden");
@@ -825,6 +845,28 @@ $("importFile").onchange = async e => {
  } catch (err) { toast(err.message); }
  e.target.value = "";
 };
+
+
+// DualMind AI v4.2 Studio modules
+let currentImageUrl = "";
+function showStudio(name,title){["chatView","memoryView","codeView","fileView","imageView"].forEach(id=>$(id).classList.add("hidden"));$(name+"View").classList.remove("hidden");$("composerWrap").classList.add("hidden");$("pageTitle").textContent=title;$("sidebar").classList.remove("open");}
+$("codeNav").onclick=()=>showStudio("code","Code Studio");
+$("fileNav").onclick=()=>showStudio("file","File Studio");
+$("imageNav").onclick=()=>showStudio("image","Image Studio");
+function downloadText(content,name,type="text/plain;charset=utf-8"){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);}
+function cleanName(n,fallback){return String(n||fallback).trim().replace(/[\\/:*?"<>|]+/g,"-")||fallback;}
+async function codeTask(task){const prompt=$("codePrompt").value.trim(),existing=$("codeOutput").value.trim();if(!prompt&&!existing)return toast("Enter a task or code first.");const lang=$("codeLanguage").value;let message=task==="generate"?`Create complete working ${lang} code for: ${prompt}. Return code only, without Markdown fences.`:task==="explain"?`Explain this ${lang} code clearly:\n${existing||prompt}`:`Debug and fix this ${lang} code. Return complete corrected code and briefly explain fixes.\n${existing||prompt}\n\nIssue: ${prompt}`;const id=task==="generate"?"generateCodeBtn":task==="explain"?"explainCodeBtn":"debugCodeBtn",b=$(id),old=b.textContent;b.disabled=true;b.textContent="Working...";try{const d=await api("/",{method:"POST",body:JSON.stringify({message,provider:$("codeProvider").value||currentMode})});let out=d.reply||d.gemini?.reply||d.openai?.reply||"No response";if(d.mode==="compare")out="GEMINI:\n"+(d.gemini?.reply||d.gemini?.error||"No response")+"\n\nCHATGPT:\n"+(d.openai?.reply||d.openai?.error||"No response");$("codeOutput").value=out.replace(/^```[\w-]*\s*/i,"").replace(/\s*```$/i,"");const ext={HTML:"html",CSS:"css",JavaScript:"js",Python:"py",PHP:"php",SQL:"sql",Java:"java","C++":"cpp","C#":"cs",TypeScript:"ts",React:"jsx"}[lang]||"txt";if($("codeFilename").value==="generated-code.html")$("codeFilename").value="generated-code."+ext;toast("Code response ready.");}catch(e){toast(e.message);}finally{b.disabled=false;b.textContent=old;}}
+$("generateCodeBtn").onclick=()=>codeTask("generate");$("explainCodeBtn").onclick=()=>codeTask("explain");$("debugCodeBtn").onclick=()=>codeTask("debug");
+$("downloadCodeBtn").onclick=()=>{if(!$("codeOutput").value.trim())return toast("No code to download.");downloadText($("codeOutput").value,cleanName($("codeFilename").value,"code.txt"));};
+$("copyCodeBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("codeOutput").value);toast("Copied.");}catch{toast("Clipboard permission unavailable.");}};
+$("previewCodeBtn").onclick=()=>{const code=$("codeOutput").value;if(!code.trim())return toast("No code to preview.");$("codePreview").srcdoc=code;$("codePreviewWrap").classList.remove("hidden");};
+$("fileFormat").onchange=()=>{const f=$("fileFormat").value,n=$("fileName"),base=(n.value||"document").replace(/\.[^.]+$/,'');n.value=(base||"document")+"."+f;};
+$("draftFileBtn").onclick=async()=>{const request=$("fileContent").value.trim()||prompt("Describe the document to draft:");if(!request)return;const b=$("draftFileBtn");b.disabled=true;b.textContent="Drafting...";try{const d=await api("/",{method:"POST",body:JSON.stringify({message:"Create a complete document in "+$("fileFormat").value+" format based on this request. Return only the document content, without Markdown fences:\n"+request,provider:currentMode})});$("fileContent").value=d.reply||"";toast("Document draft ready.");}catch(e){toast(e.message);}finally{b.disabled=false;b.textContent="Draft with AI";}};
+$("downloadFileBtn").onclick=()=>{const f=$("fileFormat").value,c=$("fileContent").value;if(!c.trim())return toast("Enter file content first.");if(f==="json"){try{JSON.parse(c);}catch{return toast("Invalid JSON.");}}const mime={txt:"text/plain;charset=utf-8",md:"text/markdown;charset=utf-8",html:"text/html;charset=utf-8",json:"application/json;charset=utf-8",csv:"text/csv;charset=utf-8"}[f];downloadText(c,cleanName($("fileName").value,"document."+f),mime);toast("File downloaded.");};
+$("printFileBtn").onclick=()=>{const c=$("fileContent").value;if(!c.trim())return toast("Enter content first.");const w=window.open("","_blank");if(!w)return toast("Allow pop-ups to print or save PDF.");w.document.write('<!doctype html><meta charset="utf-8"><title>Document</title><style>body{font:12pt Arial;white-space:pre-wrap;line-height:1.5;margin:25mm;color:#111}</style><body>'+escapeHTML(c)+'</body>');w.document.close();w.focus();setTimeout(()=>w.print(),300);};
+$("imageUpload").onchange=e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("image/"))return toast("Select an image file.");if(currentImageUrl)URL.revokeObjectURL(currentImageUrl);currentImageUrl=URL.createObjectURL(f);$("imageResult").src=currentImageUrl;$("imageResultWrap").classList.remove("hidden");$("downloadImageBtn").onclick=()=>{const a=document.createElement("a");a.href=currentImageUrl;a.download=cleanName(f.name,"image.png");a.click();};};
+$("clearImageBtn").onclick=()=>{if(currentImageUrl)URL.revokeObjectURL(currentImageUrl);currentImageUrl="";$("imageResult").removeAttribute("src");$("imageResultWrap").classList.add("hidden");$("imageUpload").value="";};
+$("imageGenerateBtn").onclick=()=>toast("Image generation provider is not connected. Configure an image API to enable generation.");
 
 checkAPI();
 validateSession();
